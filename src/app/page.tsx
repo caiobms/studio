@@ -76,13 +76,16 @@ const RoadmapSection = () => {
     };
   }, []);
 
+  // Positions for each phase along the SVG path (0% to 100%)
+  const phasePositions = [0, 25, 50, 75, 100];
+
   return (
     <section ref={sectionRef} className="py-16 md:py-24 bg-card overflow-hidden">
       <div className="container mx-auto px-4">
-        <h2 className="font-headline text-4xl md:text-5xl text-center mb-24 text-primary">
+        <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 md:mb-32 text-primary">
           Nosso Roadmap
         </h2>
-        <div className="relative w-full">
+        <div className="relative w-full h-48">
           {/* Wavy Line SVG */}
           <svg
             className="absolute top-1/2 left-0 w-full h-auto text-border"
@@ -91,7 +94,7 @@ const RoadmapSection = () => {
             style={{ transform: 'translateY(-50%)' }}
           >
             <path
-              d="M0,30 C150,5 250,55 400,30 S550,5 700,30 S850,55 1000,30 S1150,5 1200,30"
+              d="M0,30 C200,0 300,60 600,30 S900,0 1200,30"
               fill="none"
               stroke="url(#line-gradient)"
               strokeWidth="2"
@@ -105,52 +108,59 @@ const RoadmapSection = () => {
             </defs>
           </svg>
 
-          <div className="relative flex justify-between items-center">
+          {/* Phases mapped along the line */}
+          <div className="relative w-full h-full">
             {roadmapPhases.map((phase, index) => {
               const isEven = index % 2 === 0;
               const isVisible = index < visiblePhases;
               const isCurrent = index === currentPhaseIndex;
+              const position = phasePositions[index];
 
               return (
                 <div
                   key={phase.title}
                   className={cn(
-                    'flex flex-col items-center transition-all duration-500 transform w-48', // Added fixed width
-                    isEven ? 'self-start' : 'self-end',
-                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-5',
+                    'absolute transform -translate-x-1/2 transition-all duration-500',
+                    isEven ? 'bottom-1/2 mb-4' : 'top-1/2 mt-4',
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-5'
                   )}
-                  style={{ transitionDelay: `${index * 150}ms` }}
+                  style={{ left: `${position}%`, transitionDelay: `${index * 200}ms` }}
                 >
-                  {/* Phase description and title */}
-                  <div className={cn('text-center w-full', isEven ? 'mb-10' : 'mt-10 order-2')}>
-                    <h3 className="font-headline text-xl mb-1">{phase.title}</h3>
-                    <p className="font-body text-sm text-muted-foreground">{phase.description}</p>
-                  </div>
-
-                  {/* Icon and circle */}
                   <div
                     className={cn(
-                      'relative z-10 flex items-center justify-center bg-card p-1 rounded-full',
-                      isEven ? 'order-2' : ''
+                      'flex flex-col items-center w-40 text-center',
+                      !isEven && 'flex-col-reverse'
                     )}
                   >
+                    {/* Icon and circle */}
                     <div
                       className={cn(
-                        'w-14 h-14 rounded-full flex items-center justify-center bg-background border-2 transition-all duration-300',
-                        isCurrent
-                          ? 'bg-primary/20 border-primary scale-110 shadow-lg'
-                          : 'border-border'
+                        'relative z-10 flex items-center justify-center bg-card p-1 rounded-full'
                       )}
                     >
-                      <phase.icon className={cn('w-7 h-7', isCurrent ? 'text-primary' : 'text-muted-foreground')} />
+                      <div
+                        className={cn(
+                          'w-14 h-14 rounded-full flex items-center justify-center bg-background border-2 transition-all duration-300',
+                          isCurrent
+                            ? 'bg-primary/20 border-primary scale-110 shadow-lg'
+                            : 'border-border'
+                        )}
+                      >
+                        <phase.icon className={cn('w-7 h-7', isCurrent ? 'text-primary' : 'text-muted-foreground')} />
+                      </div>
+                      {/* Pulsing dot for current phase */}
+                      {isCurrent && (
+                         <span className="absolute flex h-3 w-3 top-0 right-0 -mt-1 -mr-1">
+                           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                           <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                         </span>
+                      )}
                     </div>
-                    {/* Pulsing dot for current phase */}
-                    {isCurrent && (
-                       <span className="absolute flex h-3 w-3 top-0 right-0 -mt-1 -mr-1">
-                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                         <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
-                       </span>
-                    )}
+                    {/* Phase description and title */}
+                    <div className={cn('mt-2', !isEven && 'mb-2')}>
+                      <h3 className="font-headline text-lg">{phase.title}</h3>
+                      <p className="font-body text-xs text-muted-foreground">{phase.description}</p>
+                    </div>
                   </div>
                 </div>
               );
