@@ -4,95 +4,95 @@
 
 @layer base {
   :root {
-    --background: 145 30% 15%; /* dark green */
-    --foreground: 40 10% 95%; /* off-white */
+    --background: 48 43% 87%; /* areia */
+    --foreground: 24 10% 18%; /* cinzento-matéria */
 
-    --card: 145 30% 20%;
-    --card-foreground: 40 10% 95%;
+    --card: 47 40% 82%;
+    --card-foreground: 24 10% 18%;
 
-    --popover: 145 30% 10%;
-    --popover-foreground: 40 10% 95%;
+    --popover: 49 50% 90%;
+    --popover-foreground: 24 10% 18%;
 
-    --primary: 160 70% 55%; /* bright mint */
-    --primary-foreground: 145 40% 10%;
+    --primary: 30 56% 64%; /* dourado terroso */
+    --primary-foreground: 22 40% 15%;
 
-    --secondary: 145 20% 30%;
+    --secondary: 204 35% 39%; /* azul fé */
     --secondary-foreground: 40 10% 95%;
 
-    --muted: 145 20% 25%;
-    --muted-foreground: 40 10% 80%;
+    --muted: 22 39% 30%;
+    --muted-foreground: 47 43% 75%;
 
-    --accent: 160 70% 55%; /* bright mint */
-    --accent-foreground: 145 40% 10%;
+    --accent: 80 23% 40%; /* verde mandacaru */
+    --accent-foreground: 80 10% 95%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 16 60% 41%; /* vermelho barro */
     --destructive-foreground: 0 0% 98%;
 
-    --border: 145 20% 30%;
-    --input: 145 20% 30%;
-    --ring: 160 70% 55%;
+    --border: 22 39% 26%; /* marrom profundo */
+    --input: 22 39% 30%;
+    --ring: 30 56% 64%;
 
-    --chart-1: 160 70% 55%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --chart-1: 30 56% 64%;
+    --chart-2: 204 35% 39%;
+    --chart-3: 80 23% 40%;
+    --chart-4: 16 60% 41%;
+    --chart-5: 22 39% 26%;
     
     --radius: 0.3rem;
 
-    --sidebar-background: 145 30% 20%;
-    --sidebar-foreground: 40 10% 95%;
-    --sidebar-primary: 160 70% 55%;
-    --sidebar-primary-foreground: 145 40% 10%;
-    --sidebar-accent: 145 20% 30%;
-    --sidebar-accent-foreground: 40 10% 95%;
-    --sidebar-border: 145 20% 35%;
-    --sidebar-ring: 160 70% 55%;
+    --sidebar-background: 24 10% 18%;
+    --sidebar-foreground: 48 43% 87%;
+    --sidebar-primary: 30 56% 64%;
+    --sidebar-primary-foreground: 22 40% 15%;
+    --sidebar-accent: 22 39% 26%;
+    --sidebar-accent-foreground: 48 43% 87%;
+    --sidebar-border: 22 39% 30%;
+    --sidebar-ring: 30 56% 64%;
   }
 
   .dark {
-    --background: 145 30% 15%;
-    --foreground: 40 10% 95%;
+    --background: 24 10% 18%; /* cinzento-matéria */
+    --foreground: 48 43% 87%; /* areia */
 
-    --card: 145 30% 20%;
-    --card-foreground: 40 10% 95%;
+    --card: 22 39% 22%;
+    --card-foreground: 48 43% 87%;
 
-    --popover: 145 30% 10%;
-    --popover-foreground: 40 10% 95%;
+    --popover: 24 10% 15%;
+    --popover-foreground: 48 43% 87%;
 
-    --primary: 160 70% 55%;
-    --primary-foreground: 145 40% 10%;
+    --primary: 30 56% 64%; /* dourado terroso */
+    --primary-foreground: 22 40% 15%;
 
-    --secondary: 145 20% 30%;
+    --secondary: 204 35% 39%; /* azul fé */
     --secondary-foreground: 40 10% 95%;
 
-    --muted: 145 20% 25%;
-    --muted-foreground: 40 10% 80%;
+    --muted: 22 39% 26%;
+    --muted-foreground: 47 43% 75%;
 
-    --accent: 160 70% 55%;
-    --accent-foreground: 145 40% 10%;
+    --accent: 80 23% 40%; /* verde mandacaru */
+    --accent-foreground: 80 10% 95%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 16 60% 41%; /* vermelho barro */
     --destructive-foreground: 0 0% 98%;
 
-    --border: 145 20% 30%;
-    --input: 145 20% 30%;
-    --ring: 160 70% 55%;
+    --border: 22 39% 26%; /* marrom profundo */
+    --input: 22 39% 30%;
+    --ring: 30 56% 64%;
 
-    --chart-1: 160 70% 55%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --chart-1: 30 56% 64%;
+    --chart-2: 204 35% 39%;
+    --chart-3: 80 23% 40%;
+    --chart-4: 16 60% 41%;
+    --chart-5: 22 39% 26%;
 
-    --sidebar-background: 145 30% 20%;
-    --sidebar-foreground: 40 10% 95%;
-    --sidebar-primary: 160 70% 55%;
-    --sidebar-primary-foreground: 145 40% 10%;
-    --sidebar-accent: 145 20% 30%;
-    --sidebar-accent-foreground: 40 10% 95%;
-    --sidebar-border: 145 20% 35%;
-    --sidebar-ring: 160 70% 55%;
+    --sidebar-background: 24 10% 15%;
+    --sidebar-foreground: 48 43% 87%;
+    --sidebar-primary: 30 56% 64%;
+    --sidebar-primary-foreground: 22 40% 15%;
+    --sidebar-accent: 22 39% 26%;
+    --sidebar-accent-foreground: 48 43% 87%;
+    --sidebar-border: 22 39% 30%;
+    --sidebar-ring: 30 56% 64%;
   }
 }
 

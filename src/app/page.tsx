@@ -12,7 +12,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { CaririIcon, LeafIcon } from '@/components/icons';
+import { CaririIcon } from '@/components/icons';
 import {
   Lightbulb,
   Palette,
@@ -56,9 +56,8 @@ const RoadmapSection = () => {
               clearInterval(interval);
               return prev;
             });
-          }, 300); // Animation delay between phases
+          }, 300);
 
-          // Disconnect the observer once animation starts
           observer.disconnect();
         }
       },
@@ -76,17 +75,15 @@ const RoadmapSection = () => {
     };
   }, []);
 
-  // Positions for each phase along the SVG path (0% to 100%)
   const phasePositions = [5, 25, 50, 75, 95];
 
   return (
     <section ref={sectionRef} id="roadmap" className="py-16 md:py-24 bg-card overflow-hidden">
       <div className="container mx-auto px-4">
-        <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 md:mb-24 text-primary-foreground">
+        <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 md:mb-24 text-card-foreground">
           Nosso Roadmap
         </h2>
         <div className="relative w-full h-48 md:h-32">
-          {/* Wavy Line SVG */}
           <svg
             className="absolute top-1/2 left-0 w-full h-auto text-border"
             viewBox="0 0 1200 60"
@@ -101,7 +98,6 @@ const RoadmapSection = () => {
             />
           </svg>
 
-          {/* Phases mapped along the line */}
           <div className="relative w-full h-full">
             {roadmapPhases.map((phase, index) => {
               const isEven = index % 2 === 0;
@@ -114,18 +110,17 @@ const RoadmapSection = () => {
                   key={phase.title}
                   className={cn(
                     'absolute transform -translate-x-1/2 transition-all duration-500',
-                    isEven ? 'bottom-1/2 mb-6' : 'top-1/2 mt-6',
+                    isEven ? 'bottom-1/2 mb-4' : 'top-1/2 mt-4',
                     isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
                   )}
                   style={{ left: `${position}%`, transitionDelay: `${index * 200}ms` }}
                 >
                   <div
                     className={cn(
-                      'flex flex-col items-center w-36 text-center',
+                      'flex flex-col items-center w-32 text-center',
                       !isEven && 'flex-col-reverse'
                     )}
                   >
-                    {/* Icon and circle */}
                     <div
                       className={cn(
                         'relative z-10 flex items-center justify-center bg-card p-1 rounded-full'
@@ -142,9 +137,8 @@ const RoadmapSection = () => {
                         <phase.icon className={cn('w-5 h-5', isCurrent ? 'text-primary' : 'text-muted-foreground')} />
                       </div>
                     </div>
-                    {/* Phase description and title */}
                     <div className={cn('mt-2', !isEven && 'mb-2')}>
-                      <h3 className="font-headline text-sm leading-tight">{phase.title}</h3>
+                      <h3 className="font-headline text-xs leading-tight">{phase.title}</h3>
                     </div>
                   </div>
                 </div>
@@ -160,32 +154,23 @@ const RoadmapSection = () => {
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="relative h-screen min-h-[700px] w-full flex items-center justify-center text-foreground overflow-hidden">
-           <div className="absolute inset-0 opacity-15">
-            <LeafIcon className="absolute -top-32 -left-64 text-primary w-[500px] h-[500px] transform -rotate-45" />
-            <LeafIcon className="absolute -bottom-48 -right-64 text-primary w-[450px] h-[450px] transform rotate-12" />
-            <CaririIcon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary/20 w-[800px] h-[800px]"/>
+           <div className="absolute inset-0 opacity-10">
+              <CaririIcon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary/50 w-[80vw] h-[80vh] max-w-[1200px] max-h-[1200px]"/>
           </div>
-          <div className="relative z-10 flex flex-col items-center justify-center w-full h-full p-4">
-              <h1 className="font-headline text-[8rem] md:text-[14rem] lg:text-[16rem] leading-none tracking-tighter text-center">
-                <div className="flex justify-center items-center -space-x-4 md:-space-x-8">
-                  <span className="block" data-aos="fade-up" data-aos-delay="100">C</span>
-                  <span className="block" data-aos="fade-up" data-aos-delay="200">A</span>
-                  <span className="block" data-aos="fade-up" data-aos-delay="300">R</span>
-                  <span className="block" data-aos="fade-up" data-aos-delay="400">I</span>
-                  <span className="block" data-aos="fade-up" data-aos-delay="500">R</span>
-                  <span className="block" data-aos="fade-up" data-aos-delay="600">I</span>
-                </div>
-                <div className="flex justify-center items-center mt-[-3rem] md:mt-[-6rem] lg:mt-[-7rem]">
-                   <span className="block" data-aos="fade-up" data-aos-delay="700">CANVAS</span>
-                </div>
+          <div className="relative z-10 flex flex-col items-center justify-center w-full h-full p-4 text-center">
+              <h1 className="font-headline text-primary-foreground leading-none tracking-tighter"
+                  style={{ fontSize: 'clamp(4rem, 25vw, 18rem)' }}
+              >
+                <div data-aos="fade-up" data-aos-delay="100">Cariri</div>
+                <div className="mt-[-2vw] md:mt-[-4vw]" data-aos="fade-up" data-aos-delay="300">Canvas</div>
               </h1>
-              <p className="font-body text-base md:text-lg text-foreground/80 max-w-xs text-center absolute bottom-[10%] left-[10%] md:bottom-[15%] md:left-[15%]" data-aos="fade-right" data-aos-delay="1000">
-                Exploring the art and culture of Brazil's heartland.
+              <p className="font-body text-base md:text-lg text-foreground/80 max-w-xs text-left absolute bottom-[15%] right-[10%] md:bottom-[20%] md:right-[15%]" data-aos="fade-left" data-aos-delay="800">
+                Exploring the art and culture of Brazil&apos;s heartland through a new lens.
               </p>
           </div>
         </section>
@@ -196,7 +181,7 @@ export default function Home() {
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className="flex flex-col items-center md:items-start text-center md:text-left">
                 <CaririIcon className="w-24 h-24 text-primary mb-4" />
-                <h2 className="font-headline text-4xl md:text-5xl text-primary-foreground">
+                <h2 className="font-headline text-4xl md:text-5xl text-card-foreground">
                   A Essência do Cariri
                 </h2>
               </div>
@@ -262,7 +247,7 @@ export default function Home() {
             <p className="font-body text-lg max-w-2xl mx-auto mb-8 text-secondary-foreground/80">
               Sua opinião é fundamental para definirmos a direção de arte do Cariri Canvas. Participe da nossa votação e ajude a construir este projeto conosco.
             </p>
-            <Button asChild size="lg" variant="default" className="font-headline text-xl">
+            <Button asChild size="lg" variant="default" className="font-headline text-xl bg-primary hover:bg-primary/90 text-primary-foreground">
               <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
                 Vote Aqui
               </a>

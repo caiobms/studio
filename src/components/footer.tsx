@@ -5,7 +5,7 @@ import { Separator } from './ui/separator';
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary border-t border-border/50">
+    <footer className="bg-secondary/20 border-t border-border/50">
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
           <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
