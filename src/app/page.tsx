@@ -25,7 +25,6 @@ import Header from '@/components/header';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
-const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
 const artImages = [
   PlaceHolderImages.find((img) => img.id === 'art-style-1'),
   PlaceHolderImages.find((img) => img.id === 'art-style-2'),
@@ -78,15 +77,15 @@ const RoadmapSection = () => {
   }, []);
 
   // Positions for each phase along the SVG path (0% to 100%)
-  const phasePositions = [0, 25, 50, 75, 100];
+  const phasePositions = [5, 25, 50, 75, 95];
 
   return (
-    <section ref={sectionRef} className="py-16 md:py-24 bg-card overflow-hidden">
+    <section ref={sectionRef} id="roadmap" className="py-16 md:py-24 bg-card overflow-hidden">
       <div className="container mx-auto px-4">
-        <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 md:mb-32 text-primary-foreground">
+        <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 md:mb-24 text-primary-foreground">
           Nosso Roadmap
         </h2>
-        <div className="relative w-full h-48">
+        <div className="relative w-full h-48 md:h-32">
           {/* Wavy Line SVG */}
           <svg
             className="absolute top-1/2 left-0 w-full h-auto text-border"
@@ -95,18 +94,11 @@ const RoadmapSection = () => {
             style={{ transform: 'translateY(-50%)' }}
           >
             <path
-              d="M0,30 C200,0 300,60 600,30 S900,0 1200,30"
+              d="M0,30 C200,5 300,55 600,30 S900,5 1200,30"
               fill="none"
-              stroke="url(#line-gradient)"
+              stroke="hsl(var(--border))"
               strokeWidth="2"
             />
-            <defs>
-              <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="hsl(var(--accent))" />
-                <stop offset="50%" stopColor="hsl(var(--primary-foreground))" />
-                <stop offset="100%" stopColor="hsl(var(--accent))" />
-              </linearGradient>
-            </defs>
           </svg>
 
           {/* Phases mapped along the line */}
@@ -122,14 +114,14 @@ const RoadmapSection = () => {
                   key={phase.title}
                   className={cn(
                     'absolute transform -translate-x-1/2 transition-all duration-500',
-                    isEven ? 'bottom-1/2 mb-4' : 'top-1/2 mt-4',
-                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-5'
+                    isEven ? 'bottom-1/2 mb-6' : 'top-1/2 mt-6',
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
                   )}
                   style={{ left: `${position}%`, transitionDelay: `${index * 200}ms` }}
                 >
                   <div
                     className={cn(
-                      'flex flex-col items-center w-32 text-center',
+                      'flex flex-col items-center w-36 text-center',
                       !isEven && 'flex-col-reverse'
                     )}
                   >
@@ -141,19 +133,18 @@ const RoadmapSection = () => {
                     >
                       <div
                         className={cn(
-                          'w-12 h-12 rounded-full flex items-center justify-center bg-background border-2 transition-all duration-300',
+                          'w-10 h-10 rounded-full flex items-center justify-center bg-background border-2 transition-all duration-300',
                           isCurrent
                             ? 'bg-primary/10 border-primary scale-110 shadow-lg'
                             : 'border-border'
                         )}
                       >
-                        <phase.icon className={cn('w-6 h-6', isCurrent ? 'text-primary' : 'text-muted-foreground')} />
+                        <phase.icon className={cn('w-5 h-5', isCurrent ? 'text-primary' : 'text-muted-foreground')} />
                       </div>
                     </div>
                     {/* Phase description and title */}
-                    <div className={cn('mt-1', !isEven && 'mb-1')}>
-                      <h3 className="font-headline text-md">{phase.title}</h3>
-                      <p className="font-body text-xs text-muted-foreground">{phase.description}</p>
+                    <div className={cn('mt-2', !isEven && 'mb-2')}>
+                      <h3 className="font-headline text-sm leading-tight">{phase.title}</h3>
                     </div>
                   </div>
                 </div>
@@ -173,27 +164,29 @@ export default function Home() {
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative h-screen min-h-[700px] w-full flex items-center justify-center text-center text-foreground overflow-hidden">
-          <LeafIcon className="absolute -top-24 -left-48 text-primary opacity-20 w-[600px] h-[600px] transform -rotate-45" />
-          <LeafIcon className="absolute -bottom-48 -right-48 text-primary opacity-20 w-[500px] h-[500px] transform rotate-12" />
-          <div className="relative z-10 flex flex-col items-center p-4 -mt-16">
-            <h1 className="font-headline text-[12rem] md:text-[18rem] lg:text-[22rem] leading-none tracking-tighter text-foreground/90">
-              CARIRI
-            </h1>
-            <div className="overflow-hidden whitespace-nowrap w-full -mt-8 md:-mt-16 text-sm md:text-base">
-              <div className="animate-marquee inline-block">
-                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
-                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
-                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
-                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
-              </div>
-              <div className="animate-marquee inline-block">
-                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
-                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
-                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
-                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
-              </div>
-            </div>
+        <section className="relative h-screen min-h-[700px] w-full flex items-center justify-center text-foreground overflow-hidden">
+           <div className="absolute inset-0 opacity-15">
+            <LeafIcon className="absolute -top-32 -left-64 text-primary w-[500px] h-[500px] transform -rotate-45" />
+            <LeafIcon className="absolute -bottom-48 -right-64 text-primary w-[450px] h-[450px] transform rotate-12" />
+            <CaririIcon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary/20 w-[800px] h-[800px]"/>
+          </div>
+          <div className="relative z-10 flex flex-col items-center justify-center w-full h-full p-4">
+              <h1 className="font-headline text-[8rem] md:text-[14rem] lg:text-[16rem] leading-none tracking-tighter text-center">
+                <div className="flex justify-center items-center -space-x-4 md:-space-x-8">
+                  <span className="block" data-aos="fade-up" data-aos-delay="100">C</span>
+                  <span className="block" data-aos="fade-up" data-aos-delay="200">A</span>
+                  <span className="block" data-aos="fade-up" data-aos-delay="300">R</span>
+                  <span className="block" data-aos="fade-up" data-aos-delay="400">I</span>
+                  <span className="block" data-aos="fade-up" data-aos-delay="500">R</span>
+                  <span className="block" data-aos="fade-up" data-aos-delay="600">I</span>
+                </div>
+                <div className="flex justify-center items-center mt-[-3rem] md:mt-[-6rem] lg:mt-[-7rem]">
+                   <span className="block" data-aos="fade-up" data-aos-delay="700">CANVAS</span>
+                </div>
+              </h1>
+              <p className="font-body text-base md:text-lg text-foreground/80 max-w-xs text-center absolute bottom-[10%] left-[10%] md:bottom-[15%] md:left-[15%]" data-aos="fade-right" data-aos-delay="1000">
+                Exploring the art and culture of Brazil's heartland.
+              </p>
           </div>
         </section>
 
@@ -222,7 +215,7 @@ export default function Home() {
         <RoadmapSection />
 
         {/* Art Styles Section */}
-        <section className="py-16 md:py-24 bg-background">
+        <section id="art" className="py-16 md:py-24 bg-background">
           <div className="container mx-auto px-4">
             <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 text-primary-foreground">
               Estilos de Arte
@@ -261,15 +254,15 @@ export default function Home() {
         </section>
 
         {/* Voting Section */}
-        <section className="py-16 md:py-24 bg-secondary">
+        <section id="vote" className="py-16 md:py-24 bg-secondary">
           <div className="container mx-auto px-4 text-center">
             <h2 className="font-headline text-4xl md:text-5xl mb-4 text-secondary-foreground">
               Vote no seu Estilo Favorito
             </h2>
             <p className="font-body text-lg max-w-2xl mx-auto mb-8 text-secondary-foreground/80">
-              Sua opinião é fundamental para definirmos a direção de arte do Cariri Cards. Participe da nossa votação e ajude a construir este projeto conosco.
+              Sua opinião é fundamental para definirmos a direção de arte do Cariri Canvas. Participe da nossa votação e ajude a construir este projeto conosco.
             </p>
-            <Button asChild size="lg" variant="primary" className="font-headline text-xl">
+            <Button asChild size="lg" variant="default" className="font-headline text-xl">
               <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
                 Vote Aqui
               </a>
