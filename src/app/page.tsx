@@ -56,7 +56,7 @@ const RoadmapSection = () => {
               clearInterval(interval);
               return prev;
             });
-          }, 500); // Animation delay between phases
+          }, 300); // Animation delay between phases
 
           // Disconnect the observer once animation starts
           observer.disconnect();
@@ -79,7 +79,7 @@ const RoadmapSection = () => {
   return (
     <section ref={sectionRef} className="py-16 md:py-24 bg-card overflow-hidden">
       <div className="container mx-auto px-4">
-        <h2 className="font-headline text-4xl md:text-5xl text-center mb-20 text-primary">
+        <h2 className="font-headline text-4xl md:text-5xl text-center mb-24 text-primary">
           Nosso Roadmap
         </h2>
         <div className="relative w-full">
@@ -91,7 +91,7 @@ const RoadmapSection = () => {
             style={{ transform: 'translateY(-50%)' }}
           >
             <path
-              d="M0,30 C200,60 300,0 500,30 S700,60 900,30 S1100,0 1200,30"
+              d="M0,30 C150,5 250,55 400,30 S550,5 700,30 S850,55 1000,30 S1150,5 1200,30"
               fill="none"
               stroke="url(#line-gradient)"
               strokeWidth="2"
@@ -115,15 +115,15 @@ const RoadmapSection = () => {
                 <div
                   key={phase.title}
                   className={cn(
-                    'flex flex-col items-center transition-all duration-500 transform',
+                    'flex flex-col items-center transition-all duration-500 transform w-48', // Added fixed width
                     isEven ? 'self-start' : 'self-end',
                     isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-5',
                   )}
-                  style={{ transitionDelay: `${index * 100}ms` }}
+                  style={{ transitionDelay: `${index * 150}ms` }}
                 >
                   {/* Phase description and title */}
-                  <div className={cn('text-center w-48', isEven ? 'mb-16' : 'mt-16 order-2')}>
-                    <h3 className="font-headline text-xl mb-2">{phase.title}</h3>
+                  <div className={cn('text-center w-full', isEven ? 'mb-10' : 'mt-10 order-2')}>
+                    <h3 className="font-headline text-xl mb-1">{phase.title}</h3>
                     <p className="font-body text-sm text-muted-foreground">{phase.description}</p>
                   </div>
 
@@ -146,7 +146,7 @@ const RoadmapSection = () => {
                     </div>
                     {/* Pulsing dot for current phase */}
                     {isCurrent && (
-                       <span className="absolute flex h-3 w-3">
+                       <span className="absolute flex h-3 w-3 top-0 right-0 -mt-1 -mr-1">
                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                          <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
                        </span>
