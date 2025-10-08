@@ -12,7 +12,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { CaririIcon } from '@/components/icons';
+import { CaririIcon, LeafIcon } from '@/components/icons';
 import {
   Lightbulb,
   Palette,
@@ -21,6 +21,7 @@ import {
   Rocket,
 } from 'lucide-react';
 import Footer from '@/components/footer';
+import Header from '@/components/header';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -82,7 +83,7 @@ const RoadmapSection = () => {
   return (
     <section ref={sectionRef} className="py-16 md:py-24 bg-card overflow-hidden">
       <div className="container mx-auto px-4">
-        <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 md:mb-32 text-primary">
+        <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 md:mb-32 text-primary-foreground">
           Nosso Roadmap
         </h2>
         <div className="relative w-full h-48">
@@ -102,7 +103,7 @@ const RoadmapSection = () => {
             <defs>
               <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="hsl(var(--accent))" />
-                <stop offset="50%" stopColor="hsl(var(--primary))" />
+                <stop offset="50%" stopColor="hsl(var(--primary-foreground))" />
                 <stop offset="100%" stopColor="hsl(var(--accent))" />
               </linearGradient>
             </defs>
@@ -128,7 +129,7 @@ const RoadmapSection = () => {
                 >
                   <div
                     className={cn(
-                      'flex flex-col items-center w-40 text-center',
+                      'flex flex-col items-center w-32 text-center',
                       !isEven && 'flex-col-reverse'
                     )}
                   >
@@ -140,18 +141,18 @@ const RoadmapSection = () => {
                     >
                       <div
                         className={cn(
-                          'w-14 h-14 rounded-full flex items-center justify-center bg-background border-2 transition-all duration-300',
+                          'w-12 h-12 rounded-full flex items-center justify-center bg-background border-2 transition-all duration-300',
                           isCurrent
-                            ? 'bg-primary/20 border-primary scale-110 shadow-lg'
+                            ? 'bg-primary/10 border-primary scale-110 shadow-lg'
                             : 'border-border'
                         )}
                       >
-                        <phase.icon className={cn('w-7 h-7', isCurrent ? 'text-primary' : 'text-muted-foreground')} />
+                        <phase.icon className={cn('w-6 h-6', isCurrent ? 'text-primary' : 'text-muted-foreground')} />
                       </div>
                     </div>
                     {/* Phase description and title */}
-                    <div className={cn('mt-2', !isEven && 'mb-2')}>
-                      <h3 className="font-headline text-lg">{phase.title}</h3>
+                    <div className={cn('mt-1', !isEven && 'mb-1')}>
+                      <h3 className="font-headline text-md">{phase.title}</h3>
                       <p className="font-body text-xs text-muted-foreground">{phase.description}</p>
                     </div>
                   </div>
@@ -168,44 +169,41 @@ const RoadmapSection = () => {
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background">
+      <Header />
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative h-[80vh] min-h-[500px] w-full flex items-center justify-center text-center text-primary-foreground overflow-hidden">
-          {heroImage && (
-            <Image
-              src={heroImage.imageUrl}
-              alt={heroImage.description}
-              fill
-              className="object-cover z-0"
-              data-ai-hint={heroImage.imageHint}
-              priority
-            />
-          )}
-          <div className="absolute inset-0 bg-black/40 z-10" />
-          <div className="relative z-20 flex flex-col items-center p-4">
-            <h1 className="font-headline text-6xl md:text-8xl lg:text-9xl drop-shadow-lg">
-              Cariri Cards
+        <section className="relative h-screen min-h-[700px] w-full flex items-center justify-center text-center text-foreground overflow-hidden">
+          <LeafIcon className="absolute -top-24 -left-48 text-primary opacity-20 w-[600px] h-[600px] transform -rotate-45" />
+          <LeafIcon className="absolute -bottom-48 -right-48 text-primary opacity-20 w-[500px] h-[500px] transform rotate-12" />
+          <div className="relative z-10 flex flex-col items-center p-4 -mt-16">
+            <h1 className="font-headline text-[12rem] md:text-[18rem] lg:text-[22rem] leading-none tracking-tighter text-foreground/90">
+              CARIRI
             </h1>
-            <p className="mt-4 max-w-2xl text-lg md:text-xl font-body">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-            </p>
-            <Button asChild size="lg" className="mt-8 font-headline text-xl">
-              <Link href="#intro">Saiba Mais</Link>
-            </Button>
+            <div className="overflow-hidden whitespace-nowrap w-full -mt-8 md:-mt-16 text-sm md:text-base">
+              <div className="animate-marquee inline-block">
+                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
+                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
+                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
+                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
+              </div>
+              <div className="animate-marquee inline-block">
+                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
+                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
+                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
+                <span className="mx-4 font-body tracking-widest text-foreground/60">Exploring the art and culture</span>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Introduction Section */}
-        <section id="intro" className="py-16 md:py-24" style={{
-          backgroundImage: 'radial-gradient(hsl(var(--border)) 1px, transparent 1px)',
-          backgroundSize: '20px 20px',
-        }}>
+        <section id="intro" className="py-16 md:py-24 bg-card/50">
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div className="flex flex-col items-center md:items-start text-center md:text-left">
                 <CaririIcon className="w-24 h-24 text-primary mb-4" />
-                <h2 className="font-headline text-4xl md:text-5xl text-primary">
+                <h2 className="font-headline text-4xl md:text-5xl text-primary-foreground">
                   A Essência do Cariri
                 </h2>
               </div>
@@ -224,9 +222,9 @@ export default function Home() {
         <RoadmapSection />
 
         {/* Art Styles Section */}
-        <section className="py-16 md:py-24">
+        <section className="py-16 md:py-24 bg-background">
           <div className="container mx-auto px-4">
-            <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 text-primary">
+            <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 text-primary-foreground">
               Estilos de Arte
             </h2>
             <Carousel
@@ -240,8 +238,8 @@ export default function Home() {
                 {artImages.map((image, index) => image && (
                   <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                     <div className="p-1">
-                      <Card className="overflow-hidden border-4 border-primary/20 shadow-lg group relative">
-                        <div className="absolute inset-0 border-8 border-background z-10 pointer-events-none" />
+                      <Card className="overflow-hidden border-2 border-primary/20 shadow-lg group relative bg-transparent">
+                        <div className="absolute inset-0 border-4 border-card z-10 pointer-events-none" />
                         <CardContent className="p-0 aspect-[3/4] relative">
                           <Image
                             src={image.imageUrl}
@@ -263,15 +261,15 @@ export default function Home() {
         </section>
 
         {/* Voting Section */}
-        <section className="py-16 md:py-24 bg-accent text-accent-foreground">
+        <section className="py-16 md:py-24 bg-secondary">
           <div className="container mx-auto px-4 text-center">
-            <h2 className="font-headline text-4xl md:text-5xl mb-4">
+            <h2 className="font-headline text-4xl md:text-5xl mb-4 text-secondary-foreground">
               Vote no seu Estilo Favorito
             </h2>
-            <p className="font-body text-lg max-w-2xl mx-auto mb-8">
+            <p className="font-body text-lg max-w-2xl mx-auto mb-8 text-secondary-foreground/80">
               Sua opinião é fundamental para definirmos a direção de arte do Cariri Cards. Participe da nossa votação e ajude a construir este projeto conosco.
             </p>
-            <Button asChild size="lg" variant="secondary" className="font-headline text-xl">
+            <Button asChild size="lg" variant="primary" className="font-headline text-xl">
               <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
                 Vote Aqui
               </a>

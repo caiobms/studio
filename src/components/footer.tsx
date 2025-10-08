@@ -5,11 +5,11 @@ import { Separator } from './ui/separator';
 
 export default function Footer() {
   return (
-    <footer className="bg-card border-t">
+    <footer className="bg-secondary border-t border-border/50">
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
-          <Link href="/" className="flex items-center gap-2">
-            <CaririIcon className="w-6 h-6 text-primary" />
+          <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
+            <CaririIcon className="w-6 h-6" />
             <span className="font-headline text-lg font-medium">Cariri Canvas</span>
           </Link>
           <div className="flex items-center space-x-4">
