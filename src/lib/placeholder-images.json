@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A stunning landscape of the Cariri region at sunset, with its characteristic hills and dry vegetation.",
+      "imageUrl": "https://picsum.photos/seed/cariri-hero/1920/1080",
+      "imageHint": "canyon landscape"
+    },
+    {
+      "id": "art-style-1",
+      "description": "First art style example, in a colorful and vibrant style.",
+      "imageUrl": "https://picsum.photos/seed/art1/600/800",
+      "imageHint": "abstract painting"
+    },
+    {
+      "id": "art-style-2",
+      "description": "Second art style example, with a more traditional and rustic feel.",
+      "imageUrl": "https://picsum.photos/seed/art2/600/800",
+      "imageHint": "woodcut print"
+    },
+    {
+      "id": "art-style-3",
+      "description": "Third art style example, a modern and minimalist interpretation.",
+      "imageUrl": "https://picsum.photos/seed/art3/600/800",
+      "imageHint": "minimalist illustration"
+    }
+  ]
 }
