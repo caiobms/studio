@@ -1,3 +1,5 @@
+
+'use client';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -9,7 +11,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { Separator } from '@/components/ui/separator';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { CaririIcon } from '@/components/icons';
 import {
@@ -18,11 +19,10 @@ import {
   DraftingCompass,
   FlaskConical,
   Rocket,
-  Twitter,
-  Instagram,
-  Facebook,
 } from 'lucide-react';
 import Footer from '@/components/footer';
+import { useEffect, useRef, useState } from 'react';
+import { cn } from '@/lib/utils';
 
 const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
 const artImages = [
@@ -38,6 +38,130 @@ const roadmapPhases = [
   { icon: FlaskConical, title: 'Testes', description: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.' },
   { icon: Rocket, title: 'Lançamento', description: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa.' },
 ];
+
+const RoadmapSection = () => {
+  const [visiblePhases, setVisiblePhases] = useState(0);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const currentPhaseIndex = 2; // Prototipagem
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          const interval = setInterval(() => {
+            setVisiblePhases((prev) => {
+              if (prev < roadmapPhases.length) {
+                return prev + 1;
+              }
+              clearInterval(interval);
+              return prev;
+            });
+          }, 500); // Animation delay between phases
+
+          // Disconnect the observer once animation starts
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (observer) {
+        observer.disconnect();
+      }
+    };
+  }, []);
+
+  return (
+    <section ref={sectionRef} className="py-16 md:py-24 bg-card overflow-hidden">
+      <div className="container mx-auto px-4">
+        <h2 className="font-headline text-4xl md:text-5xl text-center mb-20 text-primary">
+          Nosso Roadmap
+        </h2>
+        <div className="relative w-full">
+          {/* Wavy Line SVG */}
+          <svg
+            className="absolute top-1/2 left-0 w-full h-auto text-border"
+            viewBox="0 0 1200 60"
+            preserveAspectRatio="none"
+            style={{ transform: 'translateY(-50%)' }}
+          >
+            <path
+              d="M0,30 C200,60 300,0 500,30 S700,60 900,30 S1100,0 1200,30"
+              fill="none"
+              stroke="url(#line-gradient)"
+              strokeWidth="2"
+            />
+            <defs>
+              <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="hsl(var(--accent))" />
+                <stop offset="50%" stopColor="hsl(var(--primary))" />
+                <stop offset="100%" stopColor="hsl(var(--accent))" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div className="relative flex justify-between items-center">
+            {roadmapPhases.map((phase, index) => {
+              const isEven = index % 2 === 0;
+              const isVisible = index < visiblePhases;
+              const isCurrent = index === currentPhaseIndex;
+
+              return (
+                <div
+                  key={phase.title}
+                  className={cn(
+                    'flex flex-col items-center transition-all duration-500 transform',
+                    isEven ? 'self-start' : 'self-end',
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-5',
+                  )}
+                  style={{ transitionDelay: `${index * 100}ms` }}
+                >
+                  {/* Phase description and title */}
+                  <div className={cn('text-center w-48', isEven ? 'mb-16' : 'mt-16 order-2')}>
+                    <h3 className="font-headline text-xl mb-2">{phase.title}</h3>
+                    <p className="font-body text-sm text-muted-foreground">{phase.description}</p>
+                  </div>
+
+                  {/* Icon and circle */}
+                  <div
+                    className={cn(
+                      'relative z-10 flex items-center justify-center bg-card p-1 rounded-full',
+                      isEven ? 'order-2' : ''
+                    )}
+                  >
+                    <div
+                      className={cn(
+                        'w-14 h-14 rounded-full flex items-center justify-center bg-background border-2 transition-all duration-300',
+                        isCurrent
+                          ? 'bg-primary/20 border-primary scale-110 shadow-lg'
+                          : 'border-border'
+                      )}
+                    >
+                      <phase.icon className={cn('w-7 h-7', isCurrent ? 'text-primary' : 'text-muted-foreground')} />
+                    </div>
+                    {/* Pulsing dot for current phase */}
+                    {isCurrent && (
+                       <span className="absolute flex h-3 w-3">
+                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                         <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+                       </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 
 export default function Home() {
   return (
@@ -94,29 +218,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Roadmap Section */}
-        <section className="py-16 md:py-24 bg-card">
-          <div className="container mx-auto px-4">
-            <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 text-primary">
-              Nosso Roadmap
-            </h2>
-            <div className="relative">
-              <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-border -translate-y-1/2" />
-              <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
-                {roadmapPhases.map((phase, index) => (
-                  <div key={phase.title} className="flex flex-col items-center text-center relative md:pt-10">
-                    <div className="hidden md:block absolute top-1/2 left-1/2 w-4 h-4 bg-primary rounded-full -translate-x-1/2 -translate-y-1/2 border-4 border-card z-10"></div>
-                    <div className="bg-secondary p-4 rounded-full mb-4 ring-4 ring-secondary/50">
-                      <phase.icon className="w-8 h-8 text-primary" />
-                    </div>
-                    <h3 className="font-headline text-xl mb-2">{phase.title}</h3>
-                    <p className="font-body text-sm text-muted-foreground">{phase.description}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <RoadmapSection />
 
         {/* Art Styles Section */}
         <section className="py-16 md:py-24">
