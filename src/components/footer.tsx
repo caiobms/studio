@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Twitter, Instagram, Facebook } from 'lucide-react';
 import { CaririIcon } from '@/components/icons';
 import { Separator } from './ui/separator';
 
@@ -19,7 +18,7 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Coluna 2: Navegação e Social */}
+          {/* Coluna 2: Navegação */}
           <div className="flex flex-col items-center">
             <h3 className="font-headline text-lg text-foreground mb-4">Explore</h3>
             <ul className="space-y-2 text-sm">
@@ -30,23 +29,9 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Coluna 3: Conecte-se */}
+          {/* Coluna 3: Contato */}
           <div className="flex flex-col items-center md:items-end">
-             <h3 className="font-headline text-lg text-foreground mb-4">Conecte-se</h3>
-            <div className="flex items-center space-x-5 mb-4">
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-foreground/70 hover:text-primary transition-transform hover:scale-110">
-                <Twitter className="w-6 h-6" />
-                <span className="sr-only">Twitter</span>
-              </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-foreground/70 hover:text-primary transition-transform hover:scale-110">
-                <Instagram className="w-6 h-6" />
-                <span className="sr-only">Instagram</span>
-              </a>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-foreground/70 hover:text-primary transition-transform hover:scale-110">
-                <Facebook className="w-6 h-6" />
-                <span className="sr-only">Facebook</span>
-              </a>
-            </div>
+             <h3 className="font-headline text-lg text-foreground mb-4">Contato</h3>
             <p className="text-sm text-foreground/70">
               <a href="mailto:contato@cariricanvas.com" className="underline hover:text-primary">contato@cariricanvas.com</a>
             </p>
