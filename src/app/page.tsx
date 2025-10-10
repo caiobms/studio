@@ -130,11 +130,11 @@ const RoadmapSection = () => {
                         className={cn(
                           'w-10 h-10 rounded-full flex items-center justify-center bg-background border-2 transition-all duration-300',
                           isCurrent
-                            ? 'bg-primary/10 border-primary scale-110 shadow-lg'
+                            ? 'bg-primary/10 border-primary scale-110 shadow-lg animate-pulse'
                             : 'border-border'
                         )}
                       >
-                        <phase.icon className={cn('w-5 h-5', isCurrent ? 'text-primary' : 'text-foreground/70')} />
+                        <phase.icon className={cn('w-5 h-5 text-foreground/90', isCurrent ? 'text-primary' : 'text-foreground/70')} />
                       </div>
                     </div>
                     <div className={cn('mt-2', !isEven && 'mb-2')}>
@@ -163,7 +163,7 @@ export default function Home() {
               <CaririIcon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary/50 w-[80vw] h-[80vh] max-w-[1200px] max-h-[1200px]"/>
           </div>
           <div className="relative z-10 flex flex-col items-center justify-center w-full h-full p-4 text-center">
-              <h1 className="font-headline text-primary-foreground leading-none tracking-tighter"
+              <h1 className="font-headline text-foreground leading-none tracking-tighter"
                   style={{ fontSize: 'clamp(4rem, 25vw, 18rem)' }}
               >
                 <div data-aos="fade-up" data-aos-delay="100">Cariri</div>
@@ -202,7 +202,7 @@ export default function Home() {
         {/* Art Styles Section */}
         <section id="art" className="py-16 md:py-24 bg-background">
           <div className="container mx-auto px-4">
-            <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 text-primary-foreground">
+            <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 text-foreground">
               Estilos de Arte
             </h2>
             <Carousel
@@ -259,5 +259,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
