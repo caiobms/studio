@@ -130,7 +130,7 @@ const RoadmapSection = () => {
                         className={cn(
                           'w-10 h-10 rounded-full flex items-center justify-center bg-background border-2 transition-all duration-300',
                           isCurrent
-                            ? 'bg-primary/10 border-primary scale-110 shadow-lg animate-pulse-slow'
+                            ? 'bg-primary/10 border-primary scale-110 shadow-lg'
                             : 'border-border'
                         )}
                       >
