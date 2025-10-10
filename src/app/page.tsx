@@ -130,11 +130,11 @@ const RoadmapSection = () => {
                         className={cn(
                           'w-10 h-10 rounded-full flex items-center justify-center bg-background border-2 transition-all duration-300',
                           isCurrent
-                            ? 'bg-primary/10 border-primary scale-110 shadow-lg animate-pulse'
+                            ? 'bg-primary/10 border-primary scale-110 shadow-lg animate-pulse-slow'
                             : 'border-border'
                         )}
                       >
-                        <phase.icon className={cn('w-5 h-5 text-foreground/90', isCurrent ? 'text-primary' : 'text-foreground/70')} />
+                        <phase.icon className={cn('w-5 h-5', isCurrent ? 'text-primary' : 'text-foreground/70')} />
                       </div>
                     </div>
                     <div className={cn('mt-2', !isEven && 'mb-2')}>
