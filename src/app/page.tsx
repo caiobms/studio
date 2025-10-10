@@ -15,6 +15,7 @@ import Footer from '@/components/footer';
 import Header from '@/components/header';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 const artImages = [
   PlaceHolderImages.find((img) => img.id === 'art-style-1'),
@@ -125,7 +126,7 @@ const RoadmapSection = () => {
                             : 'border-border'
                         )}
                       >
-                        <phase.icon className={cn('w-5 h-5', isCurrent ? 'text-primary' : 'text-foreground')} />
+                        <phase.icon className={cn('w-5 h-5 text-foreground')} />
                       </div>
                     </div>
                     <div className={cn('mt-2', !isEven && 'mb-2')}>
@@ -153,16 +154,13 @@ export default function Home() {
            <div className="absolute inset-0 opacity-10">
               <CaririIcon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary/50 w-[80vw] h-[80vh] max-w-[1200px] max-h-[1200px]"/>
           </div>
-          <div className="relative z-10 flex flex-col items-center justify-center w-full h-full p-4 text-center">
+          <div className="relative z-10 w-full h-full p-8 md:p-16">
               <h1 className="font-headline text-foreground leading-none tracking-tighter"
                   style={{ fontSize: 'clamp(4rem, 25vw, 18rem)' }}
               >
-                <div data-aos="fade-up" data-aos-delay="100">Cariri</div>
-                <div className="mt-[-2vw] md:mt-[-4vw]" data-aos="fade-up" data-aos-delay="300">Canvas</div>
+                <div className="absolute top-0 left-8 md:left-16" data-aos="fade-down" data-aos-delay="100">Cariri</div>
+                <div className="absolute bottom-0 right-8 md:right-16" data-aos="fade-up" data-aos-delay="300">Canvas</div>
               </h1>
-              <p className="font-body text-base md:text-lg text-foreground/80 max-w-xs text-left absolute bottom-[15%] right-[10%] md:bottom-[20%] md:right-[15%]" data-aos="fade-left" data-aos-delay="800">
-                Exploring the art and culture of Brazil&apos;s heartland through a new lens.
-              </p>
           </div>
         </section>
 
