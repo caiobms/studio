@@ -15,7 +15,6 @@ import Footer from '@/components/footer';
 import Header from '@/components/header';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 const artImages = [
   PlaceHolderImages.find((img) => img.id === 'art-style-1'),
@@ -126,7 +125,7 @@ const RoadmapSection = () => {
                             : 'border-border'
                         )}
                       >
-                        <phase.icon className={cn('w-6 h-6 text-primary')} />
+                        <phase.icon className={cn('w-6 h-6', isCurrent ? 'text-primary' : 'text-foreground/50')} />
                       </div>
                     </div>
                     <div className={cn('mt-2', !isEven && 'mb-2')}>
