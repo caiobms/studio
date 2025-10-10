@@ -126,7 +126,7 @@ const RoadmapSection = () => {
                             : 'border-border'
                         )}
                       >
-                        <phase.icon className={cn('w-5 h-5 text-foreground')} />
+                        <phase.icon className={cn('w-6 h-6 text-primary')} />
                       </div>
                     </div>
                     <div className={cn('mt-2', !isEven && 'mb-2')}>
@@ -158,7 +158,7 @@ export default function Home() {
               <h1 className="font-headline text-foreground leading-none tracking-tighter"
                   style={{ fontSize: 'clamp(4rem, 25vw, 18rem)' }}
               >
-                <div className="absolute top-0 left-8 md:left-16" data-aos="fade-down" data-aos-delay="100">Cariri</div>
+                <div className="absolute top-24 left-8 md:left-16" data-aos="fade-down" data-aos-delay="100">Cariri</div>
                 <div className="absolute bottom-0 right-8 md:right-16" data-aos="fade-up" data-aos-delay="300">Canvas</div>
               </h1>
           </div>
