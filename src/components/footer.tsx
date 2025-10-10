@@ -20,7 +20,7 @@ export default function Footer() {
 
           {/* Coluna 2: Navegação */}
           <div className="flex flex-col items-center">
-            <h3 className="font-headline text-lg text-foreground mb-4">Explore</h3>
+            <h3 className="font-sans uppercase text-sm tracking-wider text-foreground mb-4">Explore</h3>
             <ul className="space-y-2 text-sm">
               <li><a href="#intro" className="text-foreground/80 hover:text-primary transition-colors">A Essência</a></li>
               <li><a href="#roadmap" className="text-foreground/80 hover:text-primary transition-colors">Roadmap</a></li>
@@ -31,7 +31,7 @@ export default function Footer() {
 
           {/* Coluna 3: Contato */}
           <div className="flex flex-col items-center md:items-end">
-             <h3 className="font-headline text-lg text-foreground mb-4">Contato</h3>
+             <h3 className="font-sans uppercase text-sm tracking-wider text-foreground mb-4">Contato</h3>
             <p className="text-sm text-foreground/70">
               <a href="mailto:contato@cariricanvas.com" className="underline hover:text-primary">contato@cariricanvas.com</a>
             </p>

@@ -125,11 +125,11 @@ const RoadmapSection = () => {
                             : 'border-border'
                         )}
                       >
-                        <phase.icon className={cn('w-6 h-6', isCurrent ? 'text-primary' : 'text-foreground/50')} />
+                        <phase.icon className={cn('w-6 h-6', isCurrent ? 'text-primary' : 'text-foreground/80')} />
                       </div>
                     </div>
                     <div className={cn('mt-2', !isEven && 'mb-2')}>
-                      <h3 className="font-headline text-xs leading-tight">{phase.title}</h3>
+                      <h3 className="font-sans text-xs uppercase tracking-wider">{phase.title}</h3>
                     </div>
                   </div>
                 </div>
@@ -231,7 +231,7 @@ export default function Home() {
             <p className="font-body text-lg max-w-2xl mx-auto mb-8 text-secondary-foreground/80">
               Sua opinião é fundamental para definirmos a direção de arte do Cariri Canvas. Participe da nossa votação e ajude a construir este projeto conosco.
             </p>
-            <Button asChild size="lg" variant="default" className="font-headline text-xl bg-primary hover:bg-primary/90 text-primary-foreground">
+            <Button asChild size="lg" variant="default" className="font-sans uppercase tracking-wider text-lg bg-primary hover:bg-primary/90 text-primary-foreground">
               <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
                 Vote Aqui
               </a>

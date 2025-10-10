@@ -10,7 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Lato', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        body: ['Lora', 'serif'],
         headline: ['Playfair Display', 'serif'],
         code: ['monospace'],
       },
