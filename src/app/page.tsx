@@ -1,16 +1,7 @@
 
 'use client';
 import Image from 'next/image';
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { CaririIcon } from '@/components/icons';
 import {
@@ -128,13 +119,13 @@ const RoadmapSection = () => {
                     >
                       <div
                         className={cn(
-                          'w-10 h-10 rounded-full flex items-center justify-center bg-background border-2 transition-all duration-300',
+                          'w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300',
                           isCurrent
                             ? 'bg-primary/10 border-primary scale-110 shadow-lg'
                             : 'border-border'
                         )}
                       >
-                        <phase.icon className={cn('w-5 h-5', isCurrent ? 'text-primary' : 'text-foreground/70')} />
+                        <phase.icon className={cn('w-5 h-5', isCurrent ? 'text-primary' : 'text-foreground')} />
                       </div>
                     </div>
                     <div className={cn('mt-2', !isEven && 'mb-2')}>
@@ -202,39 +193,35 @@ export default function Home() {
         {/* Art Styles Section */}
         <section id="art" className="py-16 md:py-24 bg-background">
           <div className="container mx-auto px-4">
-            <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 text-foreground">
+            <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 text-foreground" data-aos="fade-up">
               Estilos de Arte
             </h2>
-            <Carousel
-              opts={{
-                align: 'start',
-                loop: true,
-              }}
-              className="w-full max-w-4xl mx-auto"
-            >
-              <CarouselContent>
-                {artImages.map((image, index) => image && (
-                  <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                    <div className="p-1">
-                      <Card className="overflow-hidden border-2 border-primary/20 shadow-lg group relative bg-transparent">
-                        <div className="absolute inset-0 border-4 border-card z-10 pointer-events-none" />
-                        <CardContent className="p-0 aspect-[3/4] relative">
-                          <Image
-                            src={image.imageUrl}
-                            alt={image.description}
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            data-ai-hint={image.imageHint}
-                          />
-                        </CardContent>
-                      </Card>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4">
+              {artImages.map((image, index) => image && (
+                <div key={index} className="group relative overflow-hidden rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay={index * 150}>
+                  <div className={cn(
+                    "aspect-[3/4] transition-all duration-700 ease-in-out",
+                    index === 1 ? 'md:scale-y-90 md:group-hover:scale-y-100' : 'md:scale-y-100 md:group-hover:scale-y-90',
+                    'origin-center'
+                  )}>
+                    <Image
+                      src={image.imageUrl}
+                      alt={image.description}
+                      fill
+                      className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-110"
+                      data-ai-hint={image.imageHint}
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
+                  <div className="absolute inset-0 flex flex-col justify-end p-6">
+                    <div className="transition-all duration-500 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                      <h3 className="font-headline text-2xl text-white mb-2">{`Estilo ${index + 1}`}</h3>
+                      <p className="font-body text-sm text-white/80">{image.description}</p>
                     </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="hidden sm:flex" />
-              <CarouselNext className="hidden sm:flex" />
-            </Carousel>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
