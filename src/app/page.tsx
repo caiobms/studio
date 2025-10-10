@@ -134,7 +134,7 @@ const RoadmapSection = () => {
                             : 'border-border'
                         )}
                       >
-                        <phase.icon className={cn('w-5 h-5', isCurrent ? 'text-primary' : 'text-muted-foreground')} />
+                        <phase.icon className={cn('w-5 h-5', isCurrent ? 'text-primary' : 'text-foreground/70')} />
                       </div>
                     </div>
                     <div className={cn('mt-2', !isEven && 'mb-2')}>
@@ -259,3 +259,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
