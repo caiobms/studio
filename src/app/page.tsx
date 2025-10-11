@@ -73,7 +73,7 @@ const RoadmapSection = () => {
   const phasePositions = [5, 25, 50, 75, 95];
 
   return (
-    <section ref={sectionRef} id="roadmap" className="py-16 md:py-24 bg-card overflow-hidden">
+    <section ref={sectionRef} id="roadmap" className="py-16 md:py-24 bg-background overflow-hidden">
       <div className="container mx-auto px-4">
         <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 md:mb-24 text-card-foreground">
           Nosso Roadmap
