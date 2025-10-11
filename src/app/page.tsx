@@ -158,7 +158,7 @@ export default function Home() {
               <CaririIcon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary/50 w-[80vw] h-[80vh] max-w-[1200px] max-h-[1200px]"/>
           </div>
           <div className="relative z-10 w-full h-full p-8 md:p-16">
-              <h1 className="font-hero-title leading-none tracking-tighter text-foreground"
+              <h1 className="font-hero-title leading-none tracking-tight text-foreground"
                   style={{ fontSize: 'clamp(4rem, 25vw, 18rem)' }}
               >
                 <div className="absolute top-24 left-8 md:left-16" data-aos="fade-down" data-aos-delay="100">Cariri</div>
