@@ -42,7 +42,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-24">
           <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors z-10" data-aos="fade-down">
             <CaririIcon className="w-8 h-8" />
-            <span className="font-headline text-lg">Cariri Canvas</span>
+            <span className="font-headline text-lg">Cariri Cards</span>
           </Link>
           <nav className="hidden md:flex">
             <ul className="flex items-center space-x-2">

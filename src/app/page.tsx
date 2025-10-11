@@ -10,11 +10,15 @@ import {
   DraftingCompass,
   FlaskConical,
   Rocket,
+  Twitter,
+  Instagram,
+  Facebook,
 } from 'lucide-react';
 import Footer from '@/components/footer';
 import Header from '@/components/header';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { Card, CardContent } from '@/components/ui/card';
 
 const artImages = [
   PlaceHolderImages.find((img) => img.id === 'art-style-1'),
@@ -24,7 +28,7 @@ const artImages = [
 
 const roadmapPhases = [
   { icon: Lightbulb, title: 'Conceito', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
-  { icon: Palette, title: 'Design', description: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
+  { icon: Palette, title: 'Pesquisa', description: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
   { icon: DraftingCompass, title: 'Prototipagem', description: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.' },
   { icon: FlaskConical, title: 'Testes', description: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.' },
   { icon: Rocket, title: 'Lançamento', description: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa.' },
@@ -154,11 +158,11 @@ export default function Home() {
               <CaririIcon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary/50 w-[80vw] h-[80vh] max-w-[1200px] max-h-[1200px]"/>
           </div>
           <div className="relative z-10 w-full h-full p-8 md:p-16">
-              <h1 className="font-headline text-foreground leading-none tracking-tighter"
+              <h1 className="font-hero-title leading-none tracking-tighter text-foreground"
                   style={{ fontSize: 'clamp(4rem, 25vw, 18rem)' }}
               >
                 <div className="absolute top-24 left-8 md:left-16" data-aos="fade-down" data-aos-delay="100">Cariri</div>
-                <div className="absolute bottom-0 right-8 md:right-16" data-aos="fade-up" data-aos-delay="300">Canvas</div>
+                <div className="absolute bottom-0 right-8 md:right-16" data-aos="fade-up" data-aos-delay="300">Cards</div>
               </h1>
           </div>
         </section>
@@ -170,15 +174,15 @@ export default function Home() {
               <div className="flex flex-col items-center md:items-start text-center md:text-left">
                 <CaririIcon className="w-24 h-24 text-primary mb-4" />
                 <h2 className="font-headline text-4xl md:text-5xl text-card-foreground">
-                  A Essência do Cariri
+                  Sobre o projeto Cariri Cards
                 </h2>
               </div>
               <div className="font-body text-lg text-foreground/80 space-y-4">
                 <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                O Cariri Cards é um jogo de cartas inspirado na rica cultura, história e mitologia do Cariri cearense. O projeto busca transformar elementos da religiosidade popular, das lendas regionais e das expressões artísticas do povo caririense em uma experiência lúdica e educativa, valorizando o patrimônio imaterial do sertão de forma criativa e acessível.
                 </p>
                 <p>
-                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                Desenvolvido por Caio Bruno e Matheus Pires, sob orientação da professora Sofia Leão, o projeto integra pesquisa, design e cultura, unindo tradição e inovação. O Cariri Cards é mais do que um jogo — é uma celebração da identidade e das memórias que moldam o coração do Nordeste.
                 </p>
               </div>
             </div>

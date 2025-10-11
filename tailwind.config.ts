@@ -13,6 +13,7 @@ export default {
         sans: ['Inter', 'sans-serif'],
         body: ['Lora', 'serif'],
         headline: ['Playfair Display', 'serif'],
+        'hero-title': ['Rye', 'serif'],
         code: ['monospace'],
       },
       colors: {
