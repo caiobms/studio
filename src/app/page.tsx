@@ -26,6 +26,8 @@ const artImages = [
   PlaceHolderImages.find((img) => img.id === 'art-style-3'),
 ].filter(Boolean);
 
+const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
+
 const roadmapPhases = [
   { icon: Lightbulb, title: 'Conceito', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
   { icon: Palette, title: 'Pesquisa', description: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
@@ -153,12 +155,21 @@ export default function Home() {
       <Header />
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative h-screen min-h-[700px] w-full flex items-center justify-center text-foreground overflow-hidden">
-           <div className="absolute inset-0 opacity-10">
-              <CaririIcon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary/50 w-[80vw] h-[80vh] max-w-[1200px] max-h-[1200px]"/>
-          </div>
+        <section className="relative h-screen min-h-[700px] w-full flex items-center justify-center text-white overflow-hidden">
+          {heroImage && (
+            <Image
+              src={heroImage.imageUrl}
+              alt={heroImage.description}
+              fill
+              className="object-cover"
+              quality={100}
+              priority
+              data-ai-hint={heroImage.imageHint}
+            />
+          )}
+          <div className="absolute inset-0 bg-black/50" />
           <div className="relative z-10 w-full h-full p-8 md:p-16">
-              <h1 className="font-hero-title leading-none tracking-tight text-foreground"
+              <h1 className="font-hero-title leading-none tracking-tight text-white"
                   style={{ fontSize: 'clamp(4rem, 25vw, 18rem)' }}
               >
                 <div className="absolute top-24 left-8 md:left-16" data-aos="fade-down" data-aos-delay="100">Cariri</div>
