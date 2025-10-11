@@ -13,47 +13,50 @@ const navItems = [
 ];
 
 export default function Header() {
-  const [hasScrolled, setHasScrolled] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const offset = window.scrollY;
-      if (offset > 20) {
-        setHasScrolled(true);
-      } else {
-        setHasScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 20);
     };
-
     window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out',
-        hasScrolled ? 'bg-background shadow-md' : 'bg-transparent'
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out',
+        isScrolled ? 'bg-card shadow-md' : 'bg-transparent'
       )}
+      data-aos="fade-in"
+      data-aos-duration="1000"
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-24">
-          <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors z-10" data-aos="fade-down">
+          <Link
+            href="/"
+            className={cn(
+                'flex items-center gap-2 transition-colors z-10',
+                isScrolled ? 'text-card-foreground' : 'text-foreground'
+            )}
+          >
             <CaririIcon className="w-8 h-8" />
             <span className="font-headline text-lg">Cariri Cards</span>
           </Link>
           <nav className="hidden md:flex">
             <ul className="flex items-center space-x-2">
               {navItems.map((item, index) => (
-                <li key={item.name} data-aos="fade-down" data-aos-delay={150 * (index + 1)}>
+                <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="relative px-3 py-2 font-sans text-xs uppercase tracking-widest text-foreground/80 transition-colors hover:text-foreground group"
+                    className={cn(
+                        'relative px-3 py-2 font-sans text-xs uppercase tracking-widest transition-colors group',
+                        isScrolled ? 'text-card-foreground/80 hover:text-card-foreground' : 'text-foreground/80 hover:text-foreground'
+                    )}
                   >
                     {item.name}
-                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out origin-center"></span>
+                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary transition-all duration-300 ease-out group-hover:w-full"></span>
                   </Link>
                 </li>
               ))}
