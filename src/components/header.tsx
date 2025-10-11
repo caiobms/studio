@@ -27,7 +27,7 @@ export default function Header() {
     <header
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out',
-        isScrolled ? 'bg-card shadow-md' : 'bg-transparent'
+        isScrolled ? 'bg-foreground shadow-md' : 'bg-transparent'
       )}
       data-aos="fade-in"
       data-aos-duration="1000"
@@ -38,7 +38,7 @@ export default function Header() {
             href="/"
             className={cn(
                 'flex items-center gap-2 transition-colors z-10',
-                isScrolled ? 'text-card-foreground' : 'text-foreground'
+                isScrolled ? 'text-background' : 'text-foreground'
             )}
           >
             <CaririIcon className="w-8 h-8" />
@@ -52,7 +52,7 @@ export default function Header() {
                     href={item.href}
                     className={cn(
                         'relative px-3 py-2 font-sans text-xs uppercase tracking-widest transition-colors group',
-                        isScrolled ? 'text-card-foreground/80 hover:text-card-foreground' : 'text-foreground/80 hover:text-foreground'
+                        isScrolled ? 'text-background/80 hover:text-background' : 'text-foreground/80 hover:text-foreground'
                     )}
                   >
                     {item.name}
