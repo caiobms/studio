@@ -202,7 +202,7 @@ export default function Home() {
         <RoadmapSection />
 
         {/* Art Styles Section */}
-        <section id="art" className="py-16 md:py-24 bg-background">
+        <section id="art" className="py-16 md:py-24 bg-card">
           <div className="container mx-auto px-4">
             <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 text-foreground" data-aos="fade-up">
               Estilos de Arte
