@@ -182,8 +182,7 @@ export default function Home() {
         <section id="intro" className="py-16 md:py-24 bg-card/50">
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-              <div className="flex flex-col items-center md:items-start text-center md:text-left">
-                <CaririIcon className="w-24 h-24 text-primary mb-4" />
+              <div className="flex flex-col items-center justify-center text-center md:text-left">
                 <h2 className="font-headline text-4xl md:text-5xl text-card-foreground">
                   Sobre o projeto Cariri Cards
                 </h2>
