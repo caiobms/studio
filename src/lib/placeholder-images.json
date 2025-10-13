@@ -23,6 +23,12 @@
       "description": "Third art style example, a modern and minimalist interpretation.",
       "imageUrl": "https://picsum.photos/seed/art3/600/800",
       "imageHint": "minimalist illustration"
+    },
+    {
+      "id": "logo",
+      "description": "Cariri Cards logo",
+      "imageUrl": "https://picsum.photos/seed/caririlogo/100/100",
+      "imageHint": "logo simple"
     }
   ]
 }

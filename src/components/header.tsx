@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { CaririIcon } from '@/components/icons';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const navItems = [
   { name: 'Intro', href: '#intro' },
@@ -11,6 +12,9 @@ const navItems = [
   { name: 'Arte', href: '#art' },
   { name: 'Votação', href: '#vote' },
 ];
+
+const logoImage = PlaceHolderImages.find((img) => img.id === 'logo');
+
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -41,7 +45,16 @@ export default function Header() {
                 isScrolled ? 'text-background' : 'text-foreground'
             )}
           >
-            <CaririIcon className="w-8 h-8" />
+            {logoImage && (
+              <Image
+                src={logoImage.imageUrl}
+                alt={logoImage.description}
+                width={40}
+                height={40}
+                className="rounded-full"
+                data-ai-hint={logoImage.imageHint}
+              />
+            )}
             <span className="font-headline text-lg">Cariri Cards</span>
           </Link>
           <nav className="hidden md:flex">
