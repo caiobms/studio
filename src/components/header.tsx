@@ -41,8 +41,7 @@ export default function Header() {
           <Link
             href="/"
             className={cn(
-                'flex items-center gap-2 transition-colors z-10',
-                isScrolled ? 'text-background' : 'text-foreground'
+                'flex items-center gap-2 transition-colors z-10'
             )}
           >
             {logoImage && (
@@ -55,7 +54,6 @@ export default function Header() {
                 data-ai-hint={logoImage.imageHint}
               />
             )}
-            <span className="font-headline text-lg">Cariri Cards</span>
           </Link>
           <nav className="hidden md:flex">
             <ul className="flex items-center space-x-2">
