@@ -211,11 +211,12 @@ export default function Home() {
                       src={image.imageUrl}
                       alt={image.description}
                       fill
-                      className="object-cover transition-transform duration-700 ease-in-out transform scale-90 group-hover:scale-100"
+                      className="object-cover transition-transform duration-700 ease-in-out"
                       data-ai-hint={image.imageHint}
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
+                  <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors duration-300"></div>
                   <div className="absolute inset-0 flex flex-col justify-end p-6">
                     <div className="transition-all duration-500 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
                       <h3 className="font-headline text-2xl text-white mb-2">{`Estilo ${index + 1}`}</h3>
