@@ -9,9 +9,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
           {/* Coluna 1: Logo e Missão */}
           <div className="flex flex-col items-center md:items-start md:border-r border-border/50 md:pr-8">
-            <Link href="/" className="flex items-center gap-3 text-foreground hover:text-primary transition-colors mb-4">
-              <CaririIcon className="w-8 h-8 text-primary" />
-              <span className="font-headline text-2xl font-medium">Cariri Canvas</span>
+            <Link href="/" className="flex items-center text-foreground hover:text-primary transition-colors mb-4">
+              <span className="font-headline text-2xl font-medium">Cariri Cards</span>
             </Link>
             
           </div>
