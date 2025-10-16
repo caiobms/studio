@@ -206,16 +206,12 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4">
               {artImages.map((image, index) => image && (
                 <div key={index} className="group relative overflow-hidden rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay={index * 150}>
-                  <div className={cn(
-                    "aspect-[3/4] transition-all duration-700 ease-in-out",
-                    index === 1 ? 'md:scale-y-90 md:group-hover:scale-y-100' : 'md:scale-y-100 md:group-hover:scale-y-90',
-                    'origin-center'
-                  )}>
+                  <div className="aspect-[3/4] overflow-hidden">
                     <Image
                       src={image.imageUrl}
                       alt={image.description}
                       fill
-                      className="object-cover transition-transform duration-700 ease-in-out group-hover:scale-110"
+                      className="object-cover transition-transform duration-700 ease-in-out transform scale-90 group-hover:scale-100"
                       data-ai-hint={image.imageHint}
                     />
                   </div>
