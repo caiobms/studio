@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero",
-      "description": "Statue of Padre Cicero on the Horto hill in Juazeiro do Norte.",
-      "imageUrl": "https://storage.googleapis.com/aifirebase-1.appspot.com/images%2FPadre_Cicero_Estatua_Horto_Juazeiro_do_Norte.jpg",
-      "imageHint": "statue Juazeiro"
+      "description": "Exposição Cariri",
+      "imageUrl": "https://s2-g1.glbimg.com/Lby8UQ9WM50Zov2wFPuKQuxsipc=/0x0:1400x788/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2020/Z/A/toRy1oRbAfSoY0ADdKHA/materia-exposicao-cariri.png",
+      "imageHint": "arte cariri"
     },
     {
       "id": "art-style-1",
