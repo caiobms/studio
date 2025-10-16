@@ -31,7 +31,7 @@ export default function Header() {
     <header
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out',
-        isScrolled ? 'bg-foreground shadow-md' : 'bg-card'
+        isScrolled ? 'bg-foreground shadow-md' : 'bg-transparent'
       )}
       data-aos="fade-in"
       data-aos-duration="1000"
@@ -44,6 +44,7 @@ export default function Header() {
                 'flex items-center gap-2 transition-colors z-10'
             )}
           >
+             <span className={cn('font-sans font-bold text-lg tracking-wider', isScrolled ? 'text-background' : 'text-white')}>CARIRI CARDS</span>
           </Link>
           <nav className="hidden md:flex">
             <ul className="flex items-center space-x-2">
@@ -52,12 +53,13 @@ export default function Header() {
                   <Link
                     href={item.href}
                     className={cn(
-                        'relative px-3 py-2 font-sans text-xs uppercase tracking-widest transition-colors group',
-                        isScrolled ? 'text-background/80 hover:text-background' : 'text-foreground/80 hover:text-foreground'
+                        'relative px-3 py-2 font-code text-xs uppercase tracking-widest transition-colors group',
+                        isScrolled ? 'text-background/80 hover:text-background' : 'text-white/80 hover:text-white'
                     )}
                   >
+                    <span className="absolute left-0 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">[</span>
                     {item.name}
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary transition-all duration-300 ease-out group-hover:w-full"></span>
+                    <span className="absolute right-0 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">]</span>
                   </Link>
                 </li>
               ))}
