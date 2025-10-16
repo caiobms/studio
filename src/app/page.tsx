@@ -1,4 +1,3 @@
-
 'use client';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -164,10 +163,14 @@ export default function Home() {
           )}
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative z-10 w-full h-full p-8 md:p-16 flex flex-col justify-end">
-            <h1 className="font-hero-title text-8xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
-              <div data-aos="fade-down" data-aos-delay="100">Cariri</div>
-              <div className="text-right" data-aos="fade-up" data-aos-delay="300">Cards</div>
-            </h1>
+            <div className="flex justify-between items-end w-full">
+              <h1 className="font-hero-title text-8xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+                <span data-aos="fade-down" data-aos-delay="100">Cariri</span>
+              </h1>
+              <h1 className="font-hero-title text-8xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+                <span data-aos="fade-up" data-aos-delay="300">Cards</span>
+              </h1>
+            </div>
           </div>
         </section>
 
@@ -220,7 +223,6 @@ export default function Home() {
                   <div className="absolute inset-0 flex flex-col justify-end p-6">
                     <div className="transition-all duration-500 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
                       <h3 className="font-headline text-2xl text-white mb-2">{`Estilo ${index + 1}`}</h3>
-                      <p className="font-body text-sm text-white/80">{image.description}</p>
                     </div>
                   </div>
                 </div>

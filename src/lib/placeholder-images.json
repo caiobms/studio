@@ -8,20 +8,20 @@
     },
     {
       "id": "art-style-1",
-      "description": "First art style example, in a colorful and vibrant style.",
-      "imageUrl": "https://picsum.photos/seed/art1/600/800",
+      "description": "",
+      "imageUrl": "https://i.postimg.cc/xCQsVySb/901de013-74bd-4e47-9a23-0e2abe6e87ab.png",
       "imageHint": "abstract painting"
     },
     {
       "id": "art-style-2",
-      "description": "Second art style example, with a more traditional and rustic feel.",
-      "imageUrl": "https://picsum.photos/seed/art2/600/800",
+      "description": "",
+      "imageUrl": "https://i.postimg.cc/xCQsVySb/901de013-74bd-4e47-9a23-0e2abe6e87ab.png",
       "imageHint": "woodcut print"
     },
     {
       "id": "art-style-3",
-      "description": "Third art style example, a modern and minimalist interpretation.",
-      "imageUrl": "https://picsum.photos/seed/art3/600/800",
+      "description": "",
+      "imageUrl": "https://i.postimg.cc/BnGMdff0/1513bc82-48d8-484c-9f14-9a6bbdb9332d.png",
       "imageHint": "minimalist illustration"
     },
     {
