@@ -44,16 +44,6 @@ export default function Header() {
                 'flex items-center gap-2 transition-colors z-10'
             )}
           >
-            {logoImage && (
-              <Image
-                src={logoImage.imageUrl}
-                alt={logoImage.description}
-                width={80}
-                height={50}
-                className="rounded-full"
-                data-ai-hint={logoImage.imageHint}
-              />
-            )}
           </Link>
           <nav className="hidden md:flex">
             <ul className="flex items-center space-x-2">

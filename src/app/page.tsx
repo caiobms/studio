@@ -70,7 +70,7 @@ const RoadmapSection = () => {
   const phasePositions = [5, 25, 50, 75, 95];
 
   return (
-    <section ref={sectionRef} id="roadmap" className="py-16 md:py-24 bg-background overflow-hidden">
+    <section ref={sectionRef} id="roadmap" className="py-16 md:py-24 bg-card overflow-hidden">
       <div className="container mx-auto px-4">
         <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 md:mb-24 text-card-foreground">
           Nosso Roadmap
@@ -163,12 +163,12 @@ export default function Home() {
             />
           )}
           <div className="absolute inset-0 bg-black/50" />
-          <div className="relative z-10 w-full h-full p-8 md:p-16">
+          <div className="relative z-10 w-full h-full p-8 md:p-16 flex flex-col justify-between">
               <h1 className="font-hero-title leading-none tracking-tight text-white"
                   style={{ fontSize: 'clamp(4rem, 25vw, 18rem)', textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}
               >
-                <div className="absolute top-24 left-8 md:left-16" data-aos="fade-down" data-aos-delay="100">Cariri</div>
-                <div className="absolute bottom-0 right-8 md:right-16" data-aos="fade-up" data-aos-delay="300">Cards</div>
+                <div className="text-left" data-aos="fade-down" data-aos-delay="100">Cariri</div>
+                <div className="text-right" data-aos="fade-up" data-aos-delay="300">Cards</div>
               </h1>
           </div>
         </section>
