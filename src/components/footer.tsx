@@ -29,9 +29,14 @@ export default function Footer() {
           {/* Coluna 3: Contato */}
           <div className="flex flex-col items-center md:items-end md:pl-8">
              <h3 className="font-sans uppercase text-sm tracking-wider text-foreground mb-4">Contato</h3>
-            <p className="text-sm text-foreground/70">
-              <a href="mailto:caio.bruno@aluno.ufca.edu.br" className="underline hover:text-primary">caio.bruno@aluno.ufca.edu.br</a>
-            </p>
+            <div className="text-sm text-foreground/70 space-y-1">
+              <p>
+                <a href="mailto:caio.bruno@aluno.ufca.edu.br" className="underline hover:text-primary">caio.bruno@aluno.ufca.edu.br</a>
+              </p>
+              <p>
+                <a href="mailto:matheus.pires@aluno.ufca.edu.br" className="underline hover:text-primary">matheus.pires@aluno.ufca.edu.br</a>
+              </p>
+            </div>
           </div>
         </div>
 
