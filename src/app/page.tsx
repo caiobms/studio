@@ -238,7 +238,7 @@ export default function Home() {
               Sua opinião é fundamental para definirmos a direção de arte do Cariri Canvas. Participe da nossa votação e ajude a construir este projeto conosco.
             </p>
             <Button asChild size="lg" variant="default" className="font-sans uppercase tracking-wider text-lg bg-primary hover:bg-primary/90 text-primary-foreground">
-              <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer">
+              <a href="https://forms.gle/Pyxe2MUJduxQ6FGn9" target="_blank" rel="noopener noreferrer">
                 Vote Aqui
               </a>
             </Button>
