@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero",
-      "description": "A stunning landscape of the Cariri region at sunset, with its characteristic hills and dry vegetation.",
-      "imageUrl": "https://picsum.photos/seed/cariri-hero/1920/1080",
-      "imageHint": "canyon landscape"
+      "description": "Statue of Padre Cicero on the Horto hill in Juazeiro do Norte.",
+      "imageUrl": "https://storage.googleapis.com/aifirebase-1.appspot.com/images%2FPadre_Cicero_Estatua_Horto_Juazeiro_do_Norte.jpg",
+      "imageHint": "statue Juazeiro"
     },
     {
       "id": "art-style-1",

@@ -3,22 +3,17 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { CaririIcon } from '@/components/icons';
 import {
   Lightbulb,
   Palette,
   DraftingCompass,
   FlaskConical,
   Rocket,
-  Twitter,
-  Instagram,
-  Facebook,
 } from 'lucide-react';
 import Footer from '@/components/footer';
 import Header from '@/components/header';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { Card, CardContent } from '@/components/ui/card';
 
 const artImages = [
   PlaceHolderImages.find((img) => img.id === 'art-style-1'),
@@ -170,7 +165,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative z-10 w-full h-full p-8 md:p-16">
               <h1 className="font-hero-title leading-none tracking-tight text-white"
-                  style={{ fontSize: 'clamp(4rem, 25vw, 18rem)' }}
+                  style={{ fontSize: 'clamp(4rem, 25vw, 18rem)', textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}
               >
                 <div className="absolute top-24 left-8 md:left-16" data-aos="fade-down" data-aos-delay="100">Cariri</div>
                 <div className="absolute bottom-0 right-8 md:right-16" data-aos="fade-up" data-aos-delay="300">Cards</div>
