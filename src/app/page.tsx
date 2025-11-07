@@ -163,11 +163,11 @@ export default function Home() {
           )}
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative z-10 w-full h-full p-8 md:p-16 flex flex-col justify-end">
-            <div className="flex justify-between items-end w-full">
-              <h1 className="font-hero-title text-8xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+            <div className="flex flex-col md:flex-row md:justify-between md:items-end w-full">
+              <h1 className="font-hero-title text-7xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
                 <span data-aos="fade-down" data-aos-delay="100">Cariri</span>
               </h1>
-              <h1 className="font-hero-title text-8xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+              <h1 className="font-hero-title text-7xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
                 <span data-aos="fade-up" data-aos-delay="300">Cards</span>
               </h1>
             </div>
