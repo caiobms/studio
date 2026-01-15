@@ -20,6 +20,9 @@ const artImages = [
   PlaceHolderImages.find((img) => img.id === 'art-style-3'),
 ].filter(Boolean);
 
+const winningArtImage = PlaceHolderImages.find((img) => img.id === 'art-style-2');
+
+
 const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
 
 const roadmapPhases = [
@@ -162,12 +165,12 @@ export default function Home() {
             />
           )}
           <div className="absolute inset-0 bg-black/50" />
-          <div className="relative z-10 w-full h-full p-8 md:p-16 flex flex-col justify-end">
+           <div className="relative z-10 w-full h-full p-8 md:p-16 flex flex-col justify-end">
              <div className="flex flex-col md:flex-row md:justify-between md:items-end w-full">
-              <h1 className="font-hero-title text-7xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white md:text-left" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+              <h1 className="font-hero-title text-5xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white md:text-left" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
                 <span data-aos="fade-down" data-aos-delay="100">Cariri</span>
               </h1>
-              <h1 className="font-hero-title text-7xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white md:text-right" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+              <h1 className="font-hero-title text-5xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white md:text-right" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
                 <span data-aos="fade-up" data-aos-delay="300">Cards</span>
               </h1>
             </div>
@@ -200,48 +203,29 @@ export default function Home() {
         {/* Art Styles Section */}
         <section id="art" className="py-16 md:py-24 bg-card">
           <div className="container mx-auto px-4">
-            <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 text-foreground" data-aos="fade-up">
-              Estilos de Arte
+            <h2 className="font-headline text-4xl md:text-5xl text-center mb-12 text-foreground" data-aos="fade-up">
+              Estilo de Arte Vencedor
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4">
-              {artImages.map((image, index) => image && (
-                <div key={index} className="group relative overflow-hidden rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay={index * 150}>
+            <div className="flex flex-col items-center" data-aos="fade-up" data-aos-delay="150">
+              {winningArtImage && (
+                <div className="group relative w-full max-w-md overflow-hidden rounded-lg shadow-lg">
                   <div className="aspect-[3/4] overflow-hidden">
                     <Image
-                      src={image.imageUrl}
-                      alt={image.description}
+                      src={winningArtImage.imageUrl}
+                      alt={winningArtImage.description}
                       fill
-                      className="object-cover transition-transform duration-700 ease-in-out"
-                      data-ai-hint={image.imageHint}
+                      className="object-cover transition-colors duration-300"
+                      data-ai-hint={winningArtImage.imageHint}
                     />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent" />
-                  <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors duration-300"></div>
-                  <div className="absolute inset-0 flex flex-col justify-end p-6">
-                    <div className="transition-all duration-500 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
-                      <h3 className="font-headline text-2xl text-white mb-2">{`Estilo ${index + 1}`}</h3>
-                    </div>
-                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
                 </div>
-              ))}
+              )}
+              <div className="mt-6 text-center">
+                <h3 className="font-headline text-2xl text-foreground">Estilo 2</h3>
+                <p className="font-body text-lg text-foreground/80">Vencedor com 50% dos votos.</p>
+              </div>
             </div>
-          </div>
-        </section>
-
-        {/* Voting Section */}
-        <section id="vote" className="py-16 md:py-24 bg-secondary">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="font-headline text-4xl md:text-5xl mb-4 text-secondary-foreground">
-              Vote no seu Estilo Favorito
-            </h2>
-            <p className="font-body text-lg max-w-2xl mx-auto mb-8 text-secondary-foreground/80">
-              Sua opinião é fundamental para definirmos a direção de arte do Cariri Canvas. Participe da nossa votação e ajude a construir este projeto conosco.
-            </p>
-            <Button asChild size="lg" variant="default" className="font-sans uppercase tracking-wider text-lg bg-primary hover:bg-primary/90 text-primary-foreground">
-              <a href="https://forms.gle/Pyxe2MUJduxQ6FGn9" target="_blank" rel="noopener noreferrer">
-                Vote Aqui
-              </a>
-            </Button>
           </div>
         </section>
       </main>
