@@ -8,11 +8,13 @@ import {
   DraftingCompass,
   FlaskConical,
   Rocket,
+  Download,
 } from 'lucide-react';
 import Footer from '@/components/footer';
 import Header from '@/components/header';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 const artImages = [
   PlaceHolderImages.find((img) => img.id === 'art-style-1'),
@@ -166,11 +168,12 @@ export default function Home() {
           )}
           <div className="absolute inset-0 bg-black/50" />
            <div className="relative z-10 w-full h-full p-8 md:p-16 flex flex-col justify-end">
-             <div className="flex flex-col md:flex-row md:justify-between md:items-end w-full">
-              <h1 className="font-hero-title text-5xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white md:text-left" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
-                <span data-aos="fade-down" data-aos-delay="100">Cariri</span>
+            <div className="flex flex-col md:flex-row md:justify-between md:items-end w-full">
+              <h1 className="font-hero-title text-5xl sm:text-7xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white text-left" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+                <span data-aos="fade-down" data-aos-delay="100" className="block">Cariri</span>
+                <span data-aos="fade-up" data-aos-delay="300" className="block md:hidden">Cards</span>
               </h1>
-              <h1 className="font-hero-title text-5xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white md:text-right" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+              <h1 className="hidden md:block font-hero-title text-5xl sm:text-7xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white text-right" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
                 <span data-aos="fade-up" data-aos-delay="300">Cards</span>
               </h1>
             </div>
@@ -228,6 +231,27 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Download Section */}
+        <section id="download" className="py-16 md:py-24 bg-background">
+          <div className="container mx-auto px-4 text-center">
+            <h2 className="font-headline text-4xl md:text-5xl text-foreground mb-6" data-aos="fade-up">
+              Jogue Onde Estiver
+            </h2>
+            <p className="font-body text-lg text-foreground/80 max-w-2xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">
+              Quer mergulhar na cultura do Cariri agora mesmo? Baixe a versão para impressão do Cariri Cards, junte os amigos e comece a jogar em qualquer lugar.
+            </p>
+            <div data-aos="fade-up" data-aos-delay="200">
+              <Button asChild size="lg" className="font-sans uppercase tracking-wider text-lg">
+                <a href="/cariri-cards.pdf" download>
+                  <Download className="mr-2 h-5 w-5" />
+                  Baixar Jogo (PDF)
+                </a>
+              </Button>
+            </div>
+          </div>
+        </section>
+
       </main>
       <Footer />
     </div>
