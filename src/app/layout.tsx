@@ -6,7 +6,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Cariri Cards',
-  description: 'Exploring the art and culture of Cariri.',
+  description: 'Valorizando a arte e cultura do Cariri!',
 };
 
 export default function RootLayout({
