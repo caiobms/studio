@@ -21,8 +21,8 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li><a href="#intro" className="text-foreground/80 hover:text-primary transition-colors">Sobre</a></li>
               <li><a href="#roadmap" className="text-foreground/80 hover:text-primary transition-colors">Roadmap</a></li>
-              <li><a href="#art" className="text-foreground/80 hover:text-primary transition-colors">Estilos de Arte</a></li>
-              <li><a href="#vote" className="text-foreground/80 hover:text-primary transition-colors">Votação</a></li>
+              <li><a href="#art" className="text-foreground/80 hover:text-primary transition-colors">Arte</a></li>
+              <li><a href="#download" className="text-foreground/80 hover:text-primary transition-colors">Download</a></li>
             </ul>
           </div>
 

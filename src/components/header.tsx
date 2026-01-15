@@ -10,7 +10,7 @@ const navItems = [
   { name: 'Intro', href: '#intro' },
   { name: 'Roadmap', href: '#roadmap' },
   { name: 'Arte', href: '#art' },
-  { name: 'Votação', href: '#vote' },
+  { name: 'Download', href: '#download' },
 ];
 
 const logoImage = PlaceHolderImages.find((img) => img.id === 'logo');
