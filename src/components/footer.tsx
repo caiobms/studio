@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { CaririIcon } from '@/components/icons';
 import { Separator } from './ui/separator';
 
 export default function Footer() {
@@ -12,17 +11,19 @@ export default function Footer() {
             <Link href="/" className="flex items-center text-foreground hover:text-primary transition-colors mb-4">
               <span className="font-headline text-2xl font-medium">Cariri Cards</span>
             </Link>
-            
+            <p className="text-sm text-foreground/60 max-w-xs">
+              Valorizando a arte, cultura e história do Ceará através de uma experiência lúdica inesquecível.
+            </p>
           </div>
 
           {/* Coluna 2: Navegação */}
           <div className="flex flex-col items-center md:border-r border-border/50">
             <h3 className="font-sans uppercase text-sm tracking-wider text-foreground mb-4">Explore</h3>
             <ul className="space-y-2 text-sm">
-              <li><a href="#intro" className="text-foreground/80 hover:text-primary transition-colors">Sobre</a></li>
-              <li><a href="#roadmap" className="text-foreground/80 hover:text-primary transition-colors">Roadmap</a></li>
-              <li><a href="#art" className="text-foreground/80 hover:text-primary transition-colors">Arte</a></li>
-              <li><a href="#download" className="text-foreground/80 hover:text-primary transition-colors">Download</a></li>
+              <li><Link href="/#intro" className="text-foreground/80 hover:text-primary transition-colors">Sobre</Link></li>
+              <li><Link href="/conheca-o-jogo" className="text-foreground/80 hover:text-primary transition-colors">Regras do Jogo</Link></li>
+              <li><Link href="/#expansao" className="text-foreground/80 hover:text-primary transition-colors">Expansão "Cariri é Ceará"</Link></li>
+              <li><Link href="/#download" className="text-foreground/80 hover:text-primary transition-colors">Download</Link></li>
             </ul>
           </div>
 

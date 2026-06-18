@@ -1,20 +1,15 @@
-
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const navItems = [
-  { name: 'Intro', href: '#intro' },
-  { name: 'Roadmap', href: '#roadmap' },
-  { name: 'Arte', href: '#art' },
-  { name: 'Download', href: '#download' },
+  { name: 'Intro', href: '/#intro' },
+  { name: 'Roadmap', href: '/#roadmap' },
+  { name: 'Expansão', href: '/#expansao' },
+  { name: 'Regras', href: '/conheca-o-jogo' },
+  { name: 'Download', href: '/#download' },
 ];
-
-const logoImage = PlaceHolderImages.find((img) => img.id === 'logo');
-
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -33,8 +28,6 @@ export default function Header() {
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out',
         isScrolled ? 'bg-foreground shadow-md' : 'bg-transparent'
       )}
-      data-aos="fade-in"
-      data-aos-duration="1000"
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-24">
@@ -48,7 +41,7 @@ export default function Header() {
           </Link>
           <nav className="hidden md:flex">
             <ul className="flex items-center space-x-2">
-              {navItems.map((item, index) => (
+              {navItems.map((item) => (
                 <li key={item.name}>
                   <Link
                     href={item.href}

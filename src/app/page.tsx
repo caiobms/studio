@@ -9,6 +9,9 @@ import {
   FlaskConical,
   Rocket,
   Download,
+  Map,
+  Vote,
+  BookOpen,
 } from 'lucide-react';
 import Footer from '@/components/footer';
 import Header from '@/components/header';
@@ -16,23 +19,15 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
-const artImages = [
-  PlaceHolderImages.find((img) => img.id === 'art-style-1'),
-  PlaceHolderImages.find((img) => img.id === 'art-style-2'),
-  PlaceHolderImages.find((img) => img.id === 'art-style-3'),
-].filter(Boolean);
-
 const winningArtImage = PlaceHolderImages.find((img) => img.id === 'art-style-2');
-
-
 const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
 
 const roadmapPhases = [
-  { icon: Lightbulb, title: 'Conceito', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
-  { icon: Palette, title: 'Pesquisa', description: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
-  { icon: DraftingCompass, title: 'Prototipagem', description: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.' },
-  { icon: FlaskConical, title: 'Testes', description: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.' },
-  { icon: Rocket, title: 'Lançamento', description: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa.' },
+  { icon: Lightbulb, title: 'Conceito', description: 'Criação da ideia original.' },
+  { icon: Palette, title: 'Pesquisa', description: 'Imersão na cultura local.' },
+  { icon: DraftingCompass, title: 'Prototipagem', description: 'Desenvolvimento mecânico.' },
+  { icon: FlaskConical, title: 'Testes', description: 'Refinamento com jogadores.' },
+  { icon: Rocket, title: 'Lançamento', description: 'Disponibilidade para o público.' },
 ];
 
 const RoadmapSection = () => {
@@ -147,7 +142,6 @@ const RoadmapSection = () => {
   );
 };
 
-
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
@@ -167,13 +161,13 @@ export default function Home() {
             />
           )}
           <div className="absolute inset-0 bg-black/50" />
-           <div className="relative z-10 w-full h-full p-8 md:p-16 flex flex-col justify-end">
+          <div className="relative z-10 w-full h-full p-8 md:p-16 flex flex-col justify-end">
             <div className="flex flex-col md:flex-row md:justify-between md:items-end w-full">
-              <h1 className="font-hero-title text-5xl sm:text-7xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white text-left" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+              <h1 className="font-hero-title text-6xl sm:text-7xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white text-left" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
                 <span data-aos="fade-down" data-aos-delay="100" className="block">Cariri</span>
                 <span data-aos="fade-up" data-aos-delay="300" className="block md:hidden">Cards</span>
               </h1>
-              <h1 className="hidden md:block font-hero-title text-5xl sm:text-7xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white text-right" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+              <h1 className="hidden md:block font-hero-title text-6xl sm:text-7xl md:text-9xl lg:text-[12rem] leading-none tracking-tight text-white text-right" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
                 <span data-aos="fade-up" data-aos-delay="300">Cards</span>
               </h1>
             </div>
@@ -184,17 +178,25 @@ export default function Home() {
         <section id="intro" className="py-16 md:py-24 bg-card/50">
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-              <div className="flex flex-col items-center justify-center text-center">
+              <div className="flex flex-col items-center justify-center text-center" data-aos="fade-right">
                 <h2 className="font-headline text-4xl md:text-5xl text-card-foreground">
                   Sobre o projeto Cariri Cards
                 </h2>
+                <div className="mt-8">
+                  <Button asChild variant="outline" size="lg" className="font-sans uppercase tracking-widest">
+                    <Link href="/conheca-o-jogo">
+                      <BookOpen className="mr-2 h-5 w-5" />
+                      Conheça o Jogo
+                    </Link>
+                  </Button>
+                </div>
               </div>
-              <div className="font-body text-lg text-foreground/80 space-y-4">
+              <div className="font-body text-lg text-foreground/80 space-y-4" data-aos="fade-left">
                 <p>
-                O Cariri Cards é um jogo de cartas inspirado na rica cultura, história e mitologia do Cariri cearense. O projeto busca transformar elementos da religiosidade popular, das lendas regionais e das expressões artísticas do povo caririense em uma experiência lúdica e educativa, valorizando o patrimônio imaterial do sertão de forma criativa e acessível.
+                  O Cariri Cards é um jogo de cartas inspirado na rica cultura, história e mitologia do Cariri cearense. O projeto busca transformar elementos da religiosidade popular, das lendas regionais e das expressões artísticas do povo caririense em uma experiência lúdica e educativa.
                 </p>
                 <p>
-                Desenvolvido por Caio Bruno e Matheus Pires, sob orientação da professora Sofia Leão, o projeto integra pesquisa, design e cultura, unindo tradição e inovação. O Cariri Cards é mais do que um jogo — é uma celebração da identidade e das memórias que moldam o coração do Nordeste.
+                  Agora, estamos dando um passo além. O Cariri Cards está se expandindo para abraçar todo o território cearense, celebrando as conexões e a diversidade do nosso estado.
                 </p>
               </div>
             </div>
@@ -203,30 +205,53 @@ export default function Home() {
 
         <RoadmapSection />
 
+        {/* Nova Expansão Section */}
+        <section id="expansao" className="py-16 md:py-24 bg-primary/10 border-y border-primary/20">
+          <div className="container mx-auto px-4 text-center">
+            <div className="inline-block bg-primary text-primary-foreground px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6" data-aos="zoom-in">
+              Em Breve
+            </div>
+            <h2 className="font-headline text-4xl md:text-6xl text-foreground mb-6" data-aos="fade-up">
+              Cariri Cards: Cariri é Ceará
+            </h2>
+            <p className="font-body text-xl text-foreground/80 max-w-3xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="100">
+              Nossa primeira grande expansão! Explore as lendas, personalidades e a cultura vibrante de outras regiões do Ceará. Do Sertão Central ao Litoral, o Cariri Cards agora celebra a identidade de todo o estado.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-sans uppercase tracking-widest px-10">
+                <a href="https://forms.gle/Pyxe2MUJduxQ6FGn9" target="_blank" rel="noopener noreferrer">
+                  <Vote className="mr-2 h-5 w-5" />
+                  Vote no Estilo da Expansão
+                </a>
+              </Button>
+            </div>
+          </div>
+        </section>
+
         {/* Art Styles Section */}
         <section id="art" className="py-16 md:py-24 bg-card">
           <div className="container mx-auto px-4">
             <h2 className="font-headline text-4xl md:text-5xl text-center mb-12 text-foreground" data-aos="fade-up">
-              Estilo de Arte Vencedor
+              Estilo de Arte do Jogo Base
             </h2>
             <div className="flex flex-col items-center" data-aos="fade-up" data-aos-delay="150">
               {winningArtImage && (
-                <div className="group relative w-full max-w-md overflow-hidden rounded-lg shadow-lg">
+                <div className="group relative w-full max-w-md overflow-hidden rounded-lg shadow-lg border-4 border-primary/20">
                   <div className="aspect-[3/4] overflow-hidden">
                     <Image
                       src={winningArtImage.imageUrl}
-                      alt={winningArtImage.description}
+                      alt="Estilo Vencedor"
                       fill
-                      className="object-cover transition-colors duration-300"
-                      data-ai-hint={winningArtImage.imageHint}
+                      className="object-cover transition-opacity duration-300 group-hover:opacity-90"
+                      data-ai-hint="woodcut print art"
                     />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 </div>
               )}
               <div className="mt-6 text-center">
-                <h3 className="font-headline text-2xl text-foreground">Estilo 2</h3>
-                <p className="font-body text-lg text-foreground/80">Vencedor com 50% dos votos.</p>
+                <h3 className="font-headline text-2xl text-foreground">Xilogravura Moderna</h3>
+                <p className="font-body text-lg text-foreground/80">O estilo favorito da comunidade com 50% dos votos.</p>
               </div>
             </div>
           </div>
@@ -236,26 +261,23 @@ export default function Home() {
         <section id="download" className="py-16 md:py-24 bg-background">
           <div className="container mx-auto px-4 text-center">
             <h2 className="font-headline text-4xl md:text-5xl text-foreground mb-6" data-aos="fade-up">
-              Jogue Onde Estiver
+              Jogue o Original
             </h2>
             <p className="font-body text-lg text-foreground/80 max-w-2xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="100">
-              Quer mergulhar na cultura do Cariri agora mesmo? Baixe a versão para impressão do Cariri Cards, junte os amigos e comece a jogar em qualquer lugar.
+              Enquanto aguarda a nova expansão, você já pode baixar a versão completa do jogo base. Imprima, junte os amigos e mergulhe na cultura do Cariri.
             </p>
             <div data-aos="fade-up" data-aos-delay="200">
               <Button asChild size="lg" className="font-sans uppercase tracking-wider text-lg">
                 <a href="https://drive.google.com/drive/folders/18SSBW8kDq_4XODJhEUULfNVXD2Km_-Aq?usp=sharing" download>
                   <Download className="mr-2 h-5 w-5" />
-                  Baixar Jogo (PDF)
+                  Baixar PDF (Base)
                 </a>
               </Button>
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
     </div>
   );
 }
-
-    
