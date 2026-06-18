@@ -34,9 +34,6 @@ export default function Footer() {
               <p>
                 <a href="mailto:caio.bruno@aluno.ufca.edu.br" className="underline hover:text-primary">caio.bruno@aluno.ufca.edu.br</a>
               </p>
-              <p>
-                <a href="mailto:matheus.pires@aluno.ufca.edu.br" className="underline hover:text-primary">matheus.pires@aluno.ufca.edu.br</a>
-              </p>
             </div>
           </div>
         </div>
