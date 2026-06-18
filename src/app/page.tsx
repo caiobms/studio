@@ -23,17 +23,17 @@ const winningArtImage = PlaceHolderImages.find((img) => img.id === 'art-style-2'
 const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
 
 const roadmapPhases = [
-  { icon: Lightbulb, title: 'Conceito', description: 'Criação da ideia original.' },
-  { icon: Palette, title: 'Pesquisa', description: 'Imersão na cultura local.' },
-  { icon: DraftingCompass, title: 'Prototipagem', description: 'Desenvolvimento mecânico.' },
-  { icon: FlaskConical, title: 'Testes', description: 'Refinamento com jogadores.' },
-  { icon: Rocket, title: 'Lançamento', description: 'Disponibilidade para o público.' },
+  { icon: Lightbulb, title: 'Concepção', description: 'Definição das novas regiões do Ceará.' },
+  { icon: Vote, title: 'Votação', description: 'Escolha do estilo artístico pela comunidade.' },
+  { icon: Palette, title: 'Design', description: 'Criação das ilustrações e atributos.' },
+  { icon: FlaskConical, title: 'Playtests', description: 'Equilíbrio das novas mecânicas.' },
+  { icon: Rocket, title: 'Lançamento', description: 'Lançamento da expansão "Cariri é Ceará".' },
 ];
 
 const RoadmapSection = () => {
   const [visiblePhases, setVisiblePhases] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const currentPhaseIndex = 4; // Lançamento
+  const currentPhaseIndex = 1; // Votação
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -72,7 +72,7 @@ const RoadmapSection = () => {
     <section ref={sectionRef} id="roadmap" className="py-16 md:py-24 bg-card overflow-hidden">
       <div className="container mx-auto px-4">
         <h2 className="font-headline text-4xl md:text-5xl text-center mb-16 md:mb-24 text-card-foreground">
-          Nosso Roadmap
+          Roadmap da Expansão
         </h2>
         <div className="relative w-full h-48 md:h-32">
           <svg
@@ -193,7 +193,7 @@ export default function Home() {
               </div>
               <div className="font-body text-lg text-foreground/80 space-y-4" data-aos="fade-left">
                 <p>
-                  O Cariri Cards é um jogo de cartas inspirado na rica cultura, história e mitologia do Cariri cearense. O projeto busca transformar elementos da religiosidade popular, das lendas regionais e das expressões artísticas do povo caririense em uma experiência lúdica e educativa.
+                  O Cariri Cards é um jogo de cartas inspirado na rica cultura, história e mitologia do Cariri cearense. O projeto busca transformar elementos da religiosidade popular, das lendas regionais e das expressões artísticas do povo caririense em uma experiênca lúdica e educativa.
                 </p>
                 <p>
                   Agora, estamos dando um passo além. O Cariri Cards está se expandindo para abraçar todo o território cearense, celebrando as conexões e a diversidade do nosso estado.
