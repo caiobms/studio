@@ -219,7 +219,7 @@ export default function Home() {
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-sans uppercase tracking-widest px-10">
                 <a href="https://forms.gle/Pyxe2MUJduxQ6FGn9" target="_blank" rel="noopener noreferrer">
                   <Vote className="mr-2 h-5 w-5" />
-                  Vote no Estilo da Expansão
+                  Vote no que você quer ver na expansão
                 </a>
               </Button>
             </div>
