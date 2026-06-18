@@ -203,8 +203,6 @@ export default function Home() {
           </div>
         </section>
 
-        <RoadmapSection />
-
         {/* Nova Expansão Section */}
         <section id="expansao" className="py-16 md:py-24 bg-primary/10 border-y border-primary/20">
           <div className="container mx-auto px-4 text-center">
@@ -227,6 +225,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <RoadmapSection />
 
         {/* Art Styles Section */}
         <section id="art" className="py-16 md:py-24 bg-card">
