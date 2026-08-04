@@ -191,7 +191,7 @@ export default function Home() {
               </div>
               <div className="font-body text-lg text-foreground/80 space-y-4" data-aos="fade-left">
                 <p>
-                  O Cariri Cards é um jogo de cartas inspirado na rica cultura, história e mitologia do Cariri cearense. O projeto busca transformar elementos da religiosidade popular, das lendas regionais e das expressões artísticas do povo caririense em uma experiênca lúdica e educativa.
+                  O Cariri Cards é um jogo de cartas inspirado na rica cultura, história e mitologia do Cariri cearense. Desenvolvido no âmbito da <strong>UFCA</strong> pela <strong>PROCULT</strong>, o projeto foi criado por <strong>Caio Bruno</strong> sob a orientação da professora <strong>Amanda Pino</strong>, buscando transformar elementos da religiosidade popular, das lendas regionais e das expressões artísticas do povo caririense em uma experiência lúdica e educativa.
                 </p>
                 <p>
                   Agora, estamos dando um passo além. O Cariri Cards está se expandindo para abraçar todo o território cearense, celebrando as conexões e a diversidade do nosso estado.
