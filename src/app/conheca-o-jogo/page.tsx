@@ -1,13 +1,11 @@
 'use client';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
 import { 
   Target, 
   RotateCcw, 
   Layers, 
-  Zap, 
   ScrollText, 
   Crown, 
   User, 
@@ -22,7 +20,6 @@ const sections = [
   { id: 'objetivo', title: 'O Objetivo do Jogo', icon: Target },
   { id: 'turno', title: 'O Turno do Jogador', icon: RotateCcw },
   { id: 'tipos', title: 'Tipos de Cartas', icon: Layers },
-  { id: 'mecanicas', title: 'Mecânicas e Palavras-Chave', icon: Zap },
 ];
 
 const cardTypes = [
@@ -131,28 +128,6 @@ export default function ConhecaOJogo() {
                       <type.icon className={`w-8 h-8 ${type.color}`} />
                       <span className="font-sans text-xs uppercase font-bold tracking-tighter">{type.title}</span>
                     </Card>
-                  ))}
-                </div>
-              </section>
-
-              {/* Seção 4: Mecânicas */}
-              <section id="mecanicas" className="scroll-mt-32" data-aos="fade-up">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="p-3 bg-primary/10 rounded-full">
-                    <Zap className="w-8 h-8 text-primary" />
-                  </div>
-                  <h2 className="font-headline text-4xl md:text-5xl">Mecânicas Principais</h2>
-                </div>
-                <div className="space-y-4">
-                  {[
-                    { name: 'Profecia', desc: 'Condições de vitória alternativas que exigem requisitos específicos em campo.' },
-                    { name: 'Bênção', desc: 'Efeitos permanentes que fortalecem outras cartas do seu campo.' },
-                    { name: 'Reza', desc: 'Cartas de resposta que podem ser jogadas para mitigar efeitos de Agouros.' },
-                  ].map((tech, i) => (
-                    <div key={i} className="p-6 bg-card border border-primary/10 rounded-lg">
-                      <Badge variant="outline" className="mb-2 border-primary text-primary">{tech.name}</Badge>
-                      <p className="font-body text-foreground/80">{tech.desc}</p>
-                    </div>
                   ))}
                 </div>
               </section>
