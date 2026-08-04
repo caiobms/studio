@@ -266,7 +266,7 @@ export default function Home() {
             </p>
             <div data-aos="fade-up" data-aos-delay="200">
               <Button asChild size="lg" className="font-sans uppercase tracking-wider text-lg">
-                <a href="https://drive.google.com/drive/folders/18SSBW8kDq_4XODJhEUULfNVXD2Km_-Aq?usp=sharing" download>
+                <a href="https://drive.google.com/drive/folders/18SSBW8kDq_4XODJhEUULfNVXD2Km_-Aq?usp=sharing" target="_blank" rel="noopener noreferrer">
                   <Download className="mr-2 h-5 w-5" />
                   Baixar PDF (Base)
                 </a>
