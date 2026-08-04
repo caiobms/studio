@@ -248,8 +248,8 @@ export default function Home() {
                 </div>
               )}
               <div className="mt-6 text-center">
-                <h3 className="font-headline text-2xl text-foreground">Xilogravura Moderna</h3>
-                <p className="font-body text-lg text-foreground/80">O estilo favorito da comunidade com 50% dos votos.</p>
+                <h3 className="font-headline text-2xl text-foreground">Estilo Vencedor</h3>
+                <p className="font-body text-lg text-foreground/80">O favorito da comunidade com 50% dos votos.</p>
               </div>
             </div>
           </div>
