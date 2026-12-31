@@ -1,68 +1,76 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-const clamp = (v: number) => Math.max(0, Math.min(1, v));
-function ease(value: number) {
-  const v = clamp(value);
-  return v * v * (3 - 2 * v);
-}
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-// The sticky section supplies the timeline. Native scrolling remains in control.
-export function useDeckScroll(setSecond: (value:boolean)=>void) {
+export function useDeckScroll() {
   const root = useRef<HTMLDivElement>(null);
+  const [motion, setMotion] = useState(false);
+  const [visible, setVisible] = useState(false);
+
   useEffect(() => {
-    const host = root.current;
-    if (!host) return;
-    const section = host.querySelector<HTMLElement>('.opening')!;
-    const panel = host.querySelector<HTMLElement>('.pin')!;
-    const about = host.querySelector<HTMLElement>('.about .stage')!;
-    const display = host.querySelector<HTMLElement>('.display')!;
-    const ribbon = host.querySelector<HTMLElement>('.frieze')!;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setMotion(!preference.matches);
+    sync();
+    preference.addEventListener('change', sync);
+    return () => preference.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    const host = root.current!;
+    const stage = host.querySelector<HTMLElement>('.feature .stage')!;
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.intersectionRatio >= .55);
+    }, {threshold: [0, .55]});
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!motion) return;
+    const host = root.current!;
+    const hero = host.querySelector<HTMLElement>('.horto')!;
+    const deck = host.querySelector<HTMLElement>('.feature .stage')!;
+    const base = host.querySelector<HTMLElement>('.about .stage')!;
+    const strip = host.querySelector<HTMLElement>('.frieze')!;
     let frame = 0;
-    function paint() {
+    function render() {
       frame = 0;
-      if (!host) return;
-      const viewport = window.innerHeight;
-      const bounds = section.getBoundingClientRect();
-      const distance = bounds.height - panel.offsetHeight;
-      const progress = reduced.matches ? 0 : clamp(-bounds.top / Math.max(1, distance));
-      const entrance = (element: HTMLElement) => {
-        const box = element.getBoundingClientRect();
-        return reduced.matches ? 1 : ease((viewport - box.top) / Math.min(box.height * .92, viewport * .72));
-      };
-      const deal = entrance(about);
-      const reveal = entrance(display);
-      const shift = reduced.matches ? 0 : (viewport - ribbon.getBoundingClientRect().top) * -.18;
-      const set = (key: string, value: number) => host.style.setProperty('--'+key, value.toFixed(4));
-      set('spread', 1 - ease(progress / .36) + ease((progress - .66) / .34));
-      for (const offset of [-1,0,1]) {
-        const t = progress - .055 * offset;
-        set('turn'+(offset+1), ease((t - .13) / .30) + ease((t - .57) / .30));
-      }
-      set('spin', progress);
-      set('deal', deal);
-      set('reveal', reveal);
-      set('shift', shift);
-      const next = progress >= .50;
-      if (next !== (host.dataset.second === 'true')) {
-        host.dataset.second = String(next);
-        setSecond(next);
-      }
+      const h = innerHeight;
+      const cover = hero.getBoundingClientRect();
+      const bounds = deck.getBoundingClientRect();
+      const project = base.getBoundingClientRect();
+      const top = strip.getBoundingClientRect().top;
+      const entry = (box: DOMRect) => clamp((h - box.top) / Math.min(h * .69, box.height * .94));
+      hero.style.setProperty('--scroll', String(clamp(-cover.top / cover.height)));
+      deck.style.setProperty('--deal', String(entry(bounds)));
+      base.style.setProperty('--deal', String(entry(project)));
+      strip.style.setProperty('--shift', (top / h - .5) * 320 + 'px');
     }
-    function update(){if(!frame)frame=requestAnimationFrame(paint)}
-    const observer = new ResizeObserver(update);
-    observer.observe(panel);
-    window.addEventListener('scroll',update,{passive:true});
-    window.addEventListener('resize',update);
-    reduced.addEventListener('change',update);
-    update();
+    const update = () => { if (!frame) frame = requestAnimationFrame(render); };
+    const animations: Animation[] = [];
+    const reveal = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        reveal.unobserve(target);
+        const stagger = Array.from(target.parentElement!.children).indexOf(target);
+        animations.push(target.animate([
+          { opacity: 0, transform: 'translateY(44px)', clipPath: 'inset(0 0 100% 0)' },
+          { opacity: 1, transform: 'translateY(0)', clipPath: 'inset(0 0 0 0)' }
+        ], {duration: 820, delay: 85 * stagger, fill: 'backwards', easing: 'cubic-bezier(.18,.78,.22,1)'}));
+      }
+    }, {rootMargin:'0px 0px -3% 0px'});
+    host.querySelectorAll('.pitch > *, #roadmap li, .about .words > *, #download .wrap > *').forEach(el => reveal.observe(el));
+    render();
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
     return () => {
       cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener('scroll',update);
-      window.removeEventListener('resize',update);
-      reduced.removeEventListener('change',update);
+      reveal.disconnect();
+      animations.forEach(animation => animation.cancel());
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
     };
-  }, [setSecond]);
-  return root;
+  }, [motion]);
+
+  return { root, motion, setMotion, visible };
 }
