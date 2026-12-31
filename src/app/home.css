@@ -15,7 +15,7 @@ body{margin:0}
 .cc .mast,.cc footer{justify-content:space-between;gap:24px}
 .cc .mast{height:92px;border-bottom:1.5px solid;position:relative;z-index:4}
 .cc .brand{font:400 26px/1 Anton,sans-serif;gap:9px;white-space:nowrap}
-.cc .brand svg,.cc .eyebrow,.cc h1 em,.cc .textlink{color:var(--red)}
+.cc .brand svg,.cc .eyebrow,.cc .expansion-title em,.cc .textlink{color:var(--red)}
 .cc nav{gap:clamp(22px,3.2vw,62px);font-weight:700;font-size:15px}
 .cc nav a:hover,.cc footer a:hover{color:var(--red)}
 .cc .action{background:var(--ink);color:var(--paper);font-size:16px;font-weight:750;width:fit-content;gap:22px;border-radius:50px;padding:17px 27px;transition:transform .2s,background .2s}
@@ -23,13 +23,14 @@ body{margin:0}
 .cc .action:hover{transform:translateY(-3px);background:var(--red)}
 .cc .toggle{display:none}
 .cc .hero,.cc .split{display:grid;align-items:center;grid-template-columns:44% 56%}
-.cc .hero{min-height:max(640px,calc(100svh - 160px));padding:clamp(45px,4vw,85px) 0}
+.cc .hero{min-height:max(640px,calc(100svh - 68px));padding:clamp(45px,4vw,85px) 0}
 .cc .eyebrow{display:flex;align-items:center;text-transform:uppercase;font-weight:850;font-size:13px;letter-spacing:.17em;gap:10px}
 .cc .eyebrow span{font-size:26px;line-height:1}
 .cc .eyebrow:after{content:"";width:56px;height:1.5px;background:currentColor}
-.cc h1,.cc h2,.cc .frieze{font:400 clamp(100px,min(11.35vw,17.4vh),184px)/1.01 Anton,Impact,sans-serif;letter-spacing:-.025em;text-transform:uppercase}
-.cc h1{margin:26px 0 22px -0.025em}
-.cc h1 em{font-style:normal;display:inline-block;margin-top:.105em}
+.cc h2,.cc .frieze{font:400 clamp(100px,min(11.35vw,17.4vh),184px)/1.01 Anton,Impact,sans-serif;letter-spacing:-.025em;text-transform:uppercase}
+
+.cc .pitch .expansion-title{font-size:clamp(100px,min(11.35vw,17.4vh),184px);line-height:1.01;margin:26px 0 22px -0.025em}
+.cc .expansion-title em{font-style:normal;display:inline-block;margin-top:.105em}
 .cc p{font-size:clamp(17px,1.38vw,22px);max-width:40ch;line-height:1.5;text-wrap:pretty}
 .cc .pitch p{max-width:36ch;margin-bottom:28px}
 .cc .stage{position:relative;aspect-ratio:1.17;width:100%;isolation:isolate}
@@ -73,7 +74,7 @@ body{margin:0}
 body:has(.cc dialog[open]){overflow:hidden}
 @media(max-width:960px){
 .cc nav{gap:16px;font-size:14px}.cc .brand{font-size:22px}.cc .mast{gap:10px}
-.cc h1{font-size:11vw}.cc .hero{min-height:530px}
+.cc .pitch .expansion-title{font-size:11vw}.cc .hero{min-height:530px}
 }
 @media(max-width:800px){
 .cc .mast{height:72px}.cc .mast .action{margin-left:auto;font-size:12px;padding:10px 13px;gap:6px}
@@ -84,7 +85,7 @@ body:has(.cc dialog[open]){overflow:hidden}
 .cc .hero{text-align:center;padding:36px 0 42px}
 .cc .pitch>*{margin-inline:auto}.cc .eyebrow{justify-content:center;font-size:11px}
 .cc .eyebrow:after{display:none}.cc .eyebrow span{font-size:16px}
-.cc h1{font-size:min(19vw,105px);margin:18px 0 14px}
+.cc .pitch .expansion-title{font-size:min(19vw,105px);margin:18px 0 14px}
 .cc .pitch p{margin:0 auto 20px;font-size:16px;max-width:34ch}
 .cc .action{padding:14px 22px;font-size:15px}
 .cc .stage{max-width:460px;margin:auto;width:95%}
@@ -145,13 +146,13 @@ body:has(.cc dialog[open]){overflow:hidden}
 @media (max-width:800px) and (max-height:780px) and (prefers-reduced-motion:no-preference){
   .cc .hero {gap:20px;padding:20px 0 26px}
   .cc .hero .stage {max-width:36svh}
-  .cc h1 {font-size:min(18vw,10svh)}
+  .cc .pitch .expansion-title {font-size:min(18vw,10svh)}
 }
 @media (max-height:590px) and (prefers-reduced-motion:no-preference){
   .cc .pin {top:calc(100svh - 630px)}
   .cc .hero {min-height:510px;padding:18px 0}
   .cc .hero .stage {max-width:490px;margin:auto}
-  .cc h1 {font-size:80px}
+  .cc .pitch .expansion-title {font-size:80px}
 }
 .cc #roadmap{padding-block:75px;border-bottom:1px solid}
 .cc #roadmap ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);padding:0;margin:48px 0 0}
@@ -172,4 +173,49 @@ body:has(.cc dialog[open]){overflow:hidden}
 .cc #roadmap p{max-width:55ch}
 .cc #roadmap .eyebrow{justify-content:flex-start}
 .cc #roadmap h2{font-size:clamp(40px,10vw,64px)}
+}
+
+/* Abertura na Colina do Horto */
+@font-face{font-family:Rye;src:url('/cariri/rye.ttf') format('truetype');font-display:swap}
+.cc .horto{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  height:100svh;min-height:420px;background:#342917;color:white;
+}
+.cc .horto .landscape,.cc .horto::after{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 26%;z-index:-2;
+}
+.cc .horto::after{
+  content:"";z-index:-1;
+  background:linear-gradient(180deg,#180e07b8,transparent 32%,#180e0712 48%,#130c06b8);
+}
+.cc .horto .mast{margin-block:0;border-color:#ffffff65}
+.cc .horto .brand{mix-blend-mode:normal}
+.cc .horto .mark{border-radius:5px}
+.cc .horto .action{background:var(--paper);color:var(--ink)}
+.cc .horto .action:hover{background:var(--gold)}
+.cc .horto nav a:hover{color:var(--gold)}
+.cc .horto h1{
+  display:flex;justify-content:space-between;margin-block:auto 0;
+  font:400 min(13.3vw,25svh,225px)/1 Rye,Georgia,serif;
+  letter-spacing:0;text-shadow:0 3px 12px #180e0755;
+}
+.cc .horto .discover{
+  display:grid;place-items:center;align-self:center;border:1px solid #ffffffb0;
+  border-radius:50%;width:48px;height:48px;margin:1.5svh 0 4svh;
+  transition:background .2s,color .2s;
+}
+.cc .horto .discover:hover{background:var(--paper);color:var(--ink)}
+@media(max-width:800px){
+  .cc .horto nav{color:var(--ink)}
+  .cc .horto nav a:hover{color:var(--red)}
+}
+@media(max-aspect-ratio:4/5){
+  .cc .horto .landscape{object-position:60% center}
+  .cc .horto h1{flex-direction:column;font-size:min(23vw,13svh);line-height:.94}
+  .cc .horto .discover{margin-top:3svh}
+}
+@media(prefers-reduced-motion:no-preference){
+  .cc .horto h1 span{animation:horto-in .85s cubic-bezier(.2,.7,.2,1) backwards}
+  .cc .horto h1 span:last-child{animation-delay:.14s}
+  @keyframes horto-in{from{opacity:0;transform:translateY(.3em)}}
 }

@@ -29,12 +29,19 @@ export default function Home(){
   const move=(n:number)=>select(v=>(v+n+legends.length)%legends.length);
   const open=(i:number)=>{select(i);dialog.current?.showModal()};
   return <div ref={root} id="inicio" className="cc">
-    <div className="opening"><div className="pin"><Mast home/>
+    <section className="horto" aria-labelledby="game-title">
+      <img className="landscape" src="/cariri/padre-cicero.jpg" width="984" height="554"
+        alt="Estátua do Padre Cícero na Colina do Horto, em Juazeiro do Norte" fetchPriority="high"/>
+      <Mast home/>
+      <h1 id="game-title" className="wrap"><span>Cariri</span> <span>Cards</span></h1>
+      <a className="discover" href="#novidade" aria-label="Conhecer a expansão Cariri é Ceará!"><ArrowDown/></a>
+    </section>
+    <main><div className="opening" id="novidade"><div className="pin">
 
     <section className="hero wrap">
       <div className="pitch">
         <div className="eyebrow"><span>✦</span> Primeira expansão</div>
-        <h1>Cariri é<br/><em>Ceará!</em></h1>
+        <h2 className="expansion-title">Cariri é<br/><em>Ceará!</em></h2>
         <p>Do Cariri ao litoral, reúna as lendas, os lugares e as histórias do Ceará em um só baralho.</p>
         <a href="#expansao" className="action">Explorar a expansão <ArrowDown size={20}/></a>
       </div>
@@ -49,7 +56,7 @@ export default function Home(){
       </div>
     </section>
     <div className="frieze" aria-hidden>{['Cultura','Fé','Literatura','Humor','Resistência','Arte','Natureza','Memória','Cultura','Fé'].map((w,i)=><span key={i}>{w}</span>)}</div>
-    </div></div><main><section id="expansao" className="gallery"><div className="wrap split">
+    </div></div><section id="expansao" className="gallery"><div className="wrap split">
       <div className="display">
         <button onClick={()=>open(active)} aria-label="Ampliar carta" className="zoom"><img key={active} src={'/cariri/'+(active+1)+'.webp'} alt={legends[active]} width="750" height="1050"/><Maximize2/></button>
       </div>
