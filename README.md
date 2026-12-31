@@ -19,7 +19,7 @@ Abra http://localhost:9002. Para verificar a compilação, use npm run typecheck
 - A página usa o formulário e a pasta do Drive do site anterior. Confira as permissões de compartilhamento antes de publicar.
 
 A expansão é apresentada na galeria. Os botões de download levam ao jogo base.
-A animação da abertura é controlada por src/app/use-deck-scroll.ts e respeita a preferência de movimento reduzido. A marca do cabeçalho usa o centro do verso oficial.
+A animação da abertura é controlada por src/app/use-deck-scroll.ts e inicia automaticamente em todos os dispositivos. A marca do cabeçalho usa o centro do verso oficial.
 
 ## Guia e livro
 

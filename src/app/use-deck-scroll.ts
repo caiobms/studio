@@ -4,16 +4,7 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 export function useDeckScroll() {
   const root = useRef<HTMLDivElement>(null);
-  const [motion, setMotion] = useState(false);
   const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setMotion(!preference.matches);
-    sync();
-    preference.addEventListener('change', sync);
-    return () => preference.removeEventListener('change', sync);
-  }, []);
 
   useEffect(() => {
     const host = root.current!;
@@ -26,7 +17,6 @@ export function useDeckScroll() {
   }, []);
 
   useEffect(() => {
-    if (!motion) return;
     const host = root.current!;
     const hero = host.querySelector<HTMLElement>('.horto')!;
     const deck = host.querySelector<HTMLElement>('.feature .stage')!;
@@ -70,7 +60,7 @@ export function useDeckScroll() {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, [motion]);
+  }, []);
 
-  return { root, motion, visible };
+  return { root, visible };
 }

@@ -32,7 +32,7 @@ function BaseCards(){
 export default function Home(){
   const [active,select]=useState(0);
   const [expanded,setExpanded]=useState(false);
-  const {root,motion,visible}=useDeckScroll();
+  const {root,visible}=useDeckScroll();
   const dialog=useRef<HTMLDialogElement>(null);
   const touch=useRef(0);
   const swiped=useRef(false);
@@ -44,7 +44,7 @@ export default function Home(){
   },[playing,active]);
   function move(step:number){select(i=>wrap(i+step))}
   function open(i:number){setExpanded(true);select(i);dialog.current?.showModal()}
-  return <div ref={root} id="inicio" className={motion?'cc motion':'cc gentle'}>
+  return <div ref={root} id="inicio" className="cc motion">
     <section className="horto" aria-labelledby="game-title">
       <img className="landscape" src="/cariri/padre-cicero.jpg" width="984" height="554"
         alt="Estátua do Padre Cícero na Colina do Horto, em Juazeiro do Norte" fetchPriority="high"/>
