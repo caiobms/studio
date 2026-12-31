@@ -6,7 +6,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Cariri Cards',
-  description: 'Valorizando a arte e cultura do Cariri!',
+  description: 'Conheça Cariri é Ceará!, a primeira expansão de Cariri Cards, e baixe o jogo base.',
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <link rel="icon" href="https://i.postimg.cc/zGrQwrVp/image.png" type="image/png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

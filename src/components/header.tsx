@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { name: 'Intro', href: '/#intro' },
-  { name: 'Roadmap', href: '/#roadmap' },
+  { name: 'O projeto', href: '/#intro' },
+
   { name: 'Expansão', href: '/#expansao' },
   { name: 'Regras', href: '/conheca-o-jogo' },
   { name: 'Download', href: '/#download' },
