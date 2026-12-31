@@ -8,7 +8,8 @@ import { useDeckScroll } from './use-deck-scroll';
 
 import { Mast,Foot,Drive } from './common';
 const cards = [
-  [1,'Lampião, o Rei do Cangaço','Lenda Maior'],
+  [7,'Renato Aragão','Lenda Maior'],
+  [16,'Belchior','Lenda Menor'],
   [35,'Bode Ioiô','Personagem'],
   [38,'Poesia com Rapadura','Cordel'],
   [57,'Greve dos Jangadeiros','Agouro'],
@@ -58,7 +59,7 @@ export default function Home(){
       <div className="pitch">
         <div className="eyebrow"><span>✦</span> Primeira expansão</div>
         <h2 className="expansion-title">Cariri é<br/><em>Ceará!</em></h2>
-        <p>Conheça cinco das 62 cartas de Cariri é Ceará! As outras 57 ficam para você descobrir na mesa.</p>
+        <p>Conheça seis das 62 cartas de Cariri é Ceará! As outras 56 ficam para você descobrir na mesa.</p>
         <a href="/expansao" className="action">Regras da expansão <ArrowUpRight size={20}/></a>
       </div>
       <div className="feature">
