@@ -72,5 +72,5 @@ export function useDeckScroll() {
     };
   }, [motion]);
 
-  return { root, motion, setMotion, visible };
+  return { root, motion, visible };
 }

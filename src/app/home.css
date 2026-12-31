@@ -86,7 +86,7 @@ body:has(.cc dialog[open]){overflow:hidden}
 .cc .frieze{height:54px}.cc footer{flex-direction:column;gap:18px}
 }
 @media(max-width:390px){.cc .mast .action svg{display:none}.cc .mast .action{padding:9px}.cc .mast{gap:7px}.cc .brand{font-size:17px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cc:not(.motion) *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 
 /* A logo é o recorte central do verso oficial. */
@@ -154,10 +154,6 @@ body:has(.cc dialog[open]){overflow:hidden}
   .cc .horto .discover{margin-top:3svh}
 }
 .cc .horto{overflow:hidden}
-.cc .motion-switch{
-  position:absolute;bottom:4svh;right:5.5%;display:flex;align-items:center;gap:7px;
-  font-size:13px;font-weight:700;height:48px;text-shadow:0 1px 4px #000;
-}
 .cc .feature{min-width:0;width:100%;max-width: min(85svh,790px);margin:auto}
 .cc .wheel{position:absolute;inset:0;touch-action:pan-y;perspective:1400px}
 .cc .wheel>button{
@@ -176,12 +172,13 @@ body:has(.cc dialog[open]){overflow:hidden}
 .cc .deck-nav{justify-content:center;gap:12px;margin:14px auto 0;position:relative}
 .cc .deck-nav>button{display:grid;place-items:center;min-width:42px;height:42px;padding:0}
 .cc .deck-nav>button:hover{background:var(--ink);color:var(--paper)}
-.cc .deck-nav>button:last-child{border-color:#231d1640}
 .cc .deck-nav>div{width:min(22vw,310px);text-align:center;min-height:80px;display:grid;align-items:center}
 .cc .caption small{display:block;font-weight:800;color:var(--red);letter-spacing:.12em;text-transform:uppercase}
 .cc .caption button{font:400 clamp(17px,1.5vw,23px)/1.2 Anton,sans-serif;text-transform:uppercase;letter-spacing:.03em;margin-top:5px}
 .cc .feature .rays{top:-8%;width:94%;left:3%;pointer-events:none}
 .cc .frieze span{min-width:max-content}
+.cc.gentle .horto h1,.cc.gentle .caption,.cc.gentle .wheel [data-pos="0"]{animation:soft-in .55s ease-out}
+@keyframes soft-in{from{opacity:.4}to{opacity:1}}
 .cc.motion .landscape{transform:translateY(calc(22% * var(--scroll,0))) scale(calc(1 + var(--scroll,0) * .15));animation:focus-in 2s cubic-bezier(.18,.7,.2,1)}
 .cc.motion .horto h1 span{animation:print-in 1.1s .1s cubic-bezier(.2,.8,.2,1) backwards;translate:calc(-55% * var(--scroll,0)) 0;opacity:calc(1 - var(--scroll,0) * 1.5)}
 .cc.motion .horto h1 span:last-child{animation-delay:.26s;translate:calc(55% * var(--scroll,0)) 0}
@@ -215,8 +212,7 @@ body:has(.cc dialog[open]){overflow:hidden}
   .cc .caption small{font-size:10px;letter-spacing:.06em}
   .cc .caption button{font-size:16px}
   .cc .feature{max-width:470px}
-  .cc .motion-switch{font-size:11px;gap:3px}
-}
+  }
 @media(max-height:700px) and (max-width:800px){
   .cc .pitch .expansion-title{font-size:55px}
   .cc .hero{padding-block:24px}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
-import { ArrowDown, ArrowUpRight, ArrowLeft, ArrowRight, X, Play, Pause } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ArrowLeft, ArrowRight, X } from 'lucide-react';
 import './home.css';
 import Roadmap from './roadmap';
 import { useDeckScroll } from './use-deck-scroll';
@@ -11,19 +11,7 @@ const cards = [
   [1,'Lampião, o Rei do Cangaço','Lenda Maior'],
   [35,'Bode Ioiô','Personagem'],
   [38,'Poesia com Rapadura','Cordel'],
-  [2,'Maria Bonita, a Rainha','Lenda Maior'],
   [57,'Greve dos Jangadeiros','Agouro'],
-  [4,'Dragão do Mar','Lenda Maior'],
-  [37,'As Pelejas de Cego Aderaldo','Cordel'],
-  [6,'Cego Aderaldo','Lenda Maior'],
-  [58,'Seca do Três Setes','Agouro'],
-  [5,'Preta Tia Simoa','Lenda Maior'],
-  [7,'Renato Aragão','Lenda Maior'],
-  [3,'José de Alencar','Lenda Maior'],
-  [9,'Rodolfo Teófilo','Lenda Maior'],
-  [10,'Jovita Feitosa','Lenda Maior'],
-  [11,'Antônio Conselheiro','Lenda Maior'],
-  [8,'Cacique Pequena','Lenda Maior'],
   [48,'Pico Alto','Patrimônio'],
 ] as const;
 const wrap = (i:number) => (i + cards.length) % cards.length;
@@ -43,25 +31,24 @@ function BaseCards(){
 
 export default function Home(){
   const [active,select]=useState(0);
-  const [paused,pause]=useState(false);
-  const {root,motion,setMotion,visible}=useDeckScroll();
+  const [expanded,setExpanded]=useState(false);
+  const {root,motion,visible}=useDeckScroll();
   const dialog=useRef<HTMLDialogElement>(null);
   const touch=useRef(0);
   const swiped=useRef(false);
-  const playing=motion && !paused;
+  const playing=visible && !expanded;
   useEffect(()=>{
-    if(!playing || !visible) return;
-    const timer=window.setInterval(()=>select(i=>wrap(i+1)),4500);
-    return ()=>window.clearInterval(timer);
-  },[playing,visible]);
-  function move(step:number){pause(true);select(i=>wrap(i+step))}
-  function open(i:number){pause(true);select(i);dialog.current?.showModal()}
-  return <div ref={root} id="inicio" className={motion?'cc motion':'cc'}>
+    if(!playing) return;
+    const timer=window.setTimeout(()=>select(i=>wrap(i+1)),4500);
+    return ()=>window.clearTimeout(timer);
+  },[playing,active]);
+  function move(step:number){select(i=>wrap(i+step))}
+  function open(i:number){setExpanded(true);select(i);dialog.current?.showModal()}
+  return <div ref={root} id="inicio" className={motion?'cc motion':'cc gentle'}>
     <section className="horto" aria-labelledby="game-title">
       <img className="landscape" src="/cariri/padre-cicero.jpg" width="984" height="554"
         alt="Estátua do Padre Cícero na Colina do Horto, em Juazeiro do Norte" fetchPriority="high"/>
       <Mast home/>
-      <button className="motion-switch" onClick={()=>setMotion(!motion)} aria-label={motion?"Desativar animações":"Ativar animações"}>{motion?<Pause size={16}/>:<Play size={16}/>} Animações</button>
       <h1 id="game-title" className="wrap"><span>Cariri</span> <span>Cards</span></h1>
       <a className="discover" href="#novidade" aria-label="Conhecer a expansão Cariri é Ceará!"><ArrowDown/></a>
     </section>
@@ -71,7 +58,7 @@ export default function Home(){
       <div className="pitch">
         <div className="eyebrow"><span>✦</span> Primeira expansão</div>
         <h2 className="expansion-title">Cariri é<br/><em>Ceará!</em></h2>
-        <p>Do Cariri ao litoral, reúna as lendas, os lugares e as histórias do Ceará em um só baralho.</p>
+        <p>Conheça cinco das 62 cartas de Cariri é Ceará! As outras 57 ficam para você descobrir na mesa.</p>
         <a href="/expansao" className="action">Regras da expansão <ArrowUpRight size={20}/></a>
       </div>
       <div className="feature">
@@ -103,7 +90,6 @@ export default function Home(){
             <button onClick={()=>open(active)}>{cards[active][1]}</button>
           </div></div>
           <button aria-label="Próxima carta" onClick={()=>move(1)}><ArrowRight/></button>
-          <button aria-label={playing?'Pausar cartas':'Reproduzir cartas'} onClick={()=>{setMotion(true);pause(playing)}}>{playing?<Pause size={18}/>:<Play size={18}/>}</button>
         </div>
       </div>
     </section>
@@ -118,7 +104,7 @@ export default function Home(){
       <p>Abra a pasta do jogo base no Google Drive, baixe os arquivos e imprima para jogar.</p><Drive/></div></section>
     </main>
     <Foot/>
-    <dialog ref={dialog} aria-label="Carta ampliada" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}} onKeyDown={e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}}>
+    <dialog ref={dialog} onClose={()=>setExpanded(false)} aria-label="Carta ampliada" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}} onKeyDown={e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}}>
       <button className="close" aria-label="Fechar" onClick={()=>dialog.current?.close()}><X/></button>
       <img src={'/cariri/'+cards[active][0]+'.webp'} alt={cards[active][1]}/>
       <div className="controls"><button aria-label="Anterior" onClick={()=>move(-1)}><ArrowLeft/></button>{number(active+1)} / {cards.length}<button aria-label="Próxima" onClick={()=>move(1)}><ArrowRight/></button></div>

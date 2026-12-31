@@ -1,6 +1,6 @@
 # Cariri Cards
 
-A página inicial apresenta Cariri é Ceará!, a galeria de 11 Lendas Maiores, o projeto da PROCULT/UFCA e o download do jogo base. A página de regras continua em /conheca-o-jogo.
+A página inicial apresenta Cariri é Ceará!, uma prévia automática de cinco cartas de categorias diferentes, o projeto da PROCULT/UFCA e o download do jogo base. A página de regras continua em /conheca-o-jogo.
 
 ## Desenvolvimento local
 
