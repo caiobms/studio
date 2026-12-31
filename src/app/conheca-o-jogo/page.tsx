@@ -1,6 +1,7 @@
 'use client';
 import {useState,useRef} from 'react';
-import {ArrowDown, ArrowRight, ArrowLeft, X, Plus} from 'lucide-react';
+import {ArrowDown, ArrowRight, ArrowLeft, X} from 'lucide-react';
+import {GuideIndex,Glossary} from '../guide-tools';
 import {Mast,Foot} from '../common';
 import '../home.css';
 import './guide.css';
@@ -39,7 +40,7 @@ export default function Rules(){
  <div className="entrylinks"><a className="action" href="#preparo">Preparar a mesa <ArrowDown size={18}/></a><a className="manual" download="Cariri Cards - Livro de Regras.pdf" href="/cariri/manual.pdf">Baixar manual (PDF)</a></div></div>
  <div className="pair"><img src={image(52)} alt="Feira de Artesanato, mais uma Cultura"/><img src={image(55)} alt="Igreja, mais uma Fé"/></div>
  </section>
- <div className="guidebar"><div className="wrap">{['preparo','turno','carta','tipos','termos','vitoria'].map((id,i)=><a key={id} href={'#'+id}>{['Preparação','Turno','Anatomia','Tipos','Palavras-chave','Vitória'][i]}</a>)}</div></div>
+ <GuideIndex edition="base"/>
  <section id="preparo" className="wrap chapter"><div className="eyebrow">01 / Preparação</div><h2>Monte a Romaria</h2>
  <div className="tableau">{[4,16,35,29,45,1].map((id,i)=><img key={id} src={image(id)} alt={['Padre Cícero','Irmãos Aniceto','Colina do Horto','Soldadinho do Araripe','Xilogravura','Rachel de Queiroz'][i]}/>)}</div>
  <div className="instructions">{[['6 cartas na Romaria','Embaralhe o Baralho Principal. Abra as seis primeiras cartas em uma fileira e deixe o restante ao lado, virado para baixo.'],['3 Profecias abertas','Embaralhe as cinco Profecias e revele três. Deixe esses objetivos públicos à vista de todos.'],['5 cartas na mão','Há quatro baralhos iniciais iguais. Cada pessoa embaralha cinco Igrejas e cinco Feiras de Artesanato e compra cinco cartas.']].map(([a,b])=><div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div></section>
@@ -49,13 +50,13 @@ export default function Rules(){
  <div className="controls"><button aria-label="Fase anterior" onClick={()=>step((phase+3)%4)}><ArrowLeft/></button>{phase+1} / 4<button aria-label="Próxima fase" onClick={()=>step((phase+1)%4)}><ArrowRight/></button></div>
  </div></section>
  <section className="wrap chapter anatomy" id="carta"><div><div className="eyebrow">03 / Anatomia</div><h2>Leia a carta</h2><p>Explore o Soldadinho do Araripe. Escolha uma parte da carta para ver como ela funciona.</p>
- <div className="parts">{notes.map(([name],i)=><button key={name} aria-pressed={i===note} onClick={()=>explain(i)}>{name}</button>)}</div><p aria-live="polite">{notes[note][1]}</p></div>
+ <div className="parts">{notes.map(([name],i)=><button key={name} aria-pressed={i===note} onClick={()=>explain(i)}>{name}</button>)}</div><p key={note} className="answer" aria-live="polite">{notes[note][1]}</p></div>
  <div className="sold"><img src={image(29)} alt="Soldadinho do Araripe"/><span aria-hidden className={'spot n'+note}/></div></section>
  <section id="tipos" className="ink"><div className="wrap chapter"><div className="eyebrow">04 / Exemplos do jogo base</div><h2>Tipos de cartas</h2>
  <div className="samples">{types.map(([type,name,id],i)=><button key={id} onClick={()=>{choose(i);modal.current?.showModal()}}><span><img src={image(id)} alt={name} loading="lazy"/></span>{type}</button>)}</div>
  </div></section>
  <section id="termos" className="wrap chapter"><div className="eyebrow">05 / Consulta rápida</div><h2>Palavras-chave</h2>
- {terms.map(([name,desc])=><details key={name}><summary>{name}<Plus/></summary><p>{desc}</p></details>)}</section>
+ <Glossary entries={terms}/></section>
  <section id="vitoria" className="rust"><div className="wrap chapter"><div className="eyebrow">06 / Fim da partida</div><h2>Quem vence?</h2>
  <div className="instructions"><div><h3>Quando parar</h3><p>A partida termina imediatamente quando alguém reivindica a terceira Profecia ou quando o Baralho Principal se esgota.</p></div>
  <div><h3>Some o Prestígio</h3><p>Conte os pontos das cartas do seu baralho, da sua mão e do descarte. Acrescente os pontos das Profecias que você reivindicou.</p></div>
