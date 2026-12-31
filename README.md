@@ -1,27 +1,29 @@
 # Cariri Cards
 
-Este é o projeto oficial do **Cariri Cards**, um jogo de cartas que celebra a cultura e a história do Cariri cearense.
+A página inicial apresenta Cariri é Ceará!, uma prévia automática de cinco cartas de categorias diferentes, o projeto da PROCULT/UFCA e o download do jogo base. A página de regras continua em /conheca-o-jogo.
 
-## O que há de novo: Expansão "Cariri é Ceará"
+## Desenvolvimento local
 
-Estamos expandindo nossos horizontes! A nova expansão **"Cariri é Ceará"** leva a mística e a arte do Cariri para todas as regiões do estado.
+Use Node.js 22 e npm. Na pasta do projeto, execute:
 
-### Funcionalidades Atuais:
-- **Landing Page Interativa**: Com seções sobre o projeto, roadmap de desenvolvimento e download.
-- **Roadmap Dinâmico**: Acompanhe o progresso da expansão, desde a concepção até o lançamento.
-- **Página "Conheça o Jogo"**: Explore as regras básicas e a anatomia das cartas do jogo base.
-- **Download do Jogo Base**: O PDF original continua disponível para todos.
-- **Engajamento da Comunidade**: Link direto para participação na criação da expansão.
+    npm ci --legacy-peer-deps
+    npm run dev
 
-## Tecnologias Utilizadas
-- **Next.js 15 (App Router)**
-- **Tailwind CSS** para estilização
-- **Shadcn UI** para componentes de interface
-- **AOS (Animate On Scroll)** para animações
-- **Lucide React** para ícones
+Abra http://localhost:9002. Para verificar a compilação, use npm run typecheck e npm run build.
 
-## Como Jogar
-Acesse a página "Conheça o Jogo" no site para entender as mecânicas básicas de mística, força e história.
+## Manutenção
 
----
-*Projeto desenvolvido por PROCULT - UFCA*
+- src/app/page.tsx contém os textos, os links e a ordem das cartas. A constante drive controla os dois botões do jogo base.
+- src/app/home.css contém a apresentação e as regras para dispositivos móveis.
+- public/cariri contém as versões WebP das cartas, as fontes com suas licenças e a textura do papel.
+- A página usa o formulário e a pasta do Drive do site anterior. Confira as permissões de compartilhamento antes de publicar.
+
+A expansão é apresentada na galeria. Os botões de download levam ao jogo base.
+A animação da abertura é controlada por src/app/use-deck-scroll.ts e inicia automaticamente em todos os dispositivos. A marca do cabeçalho usa o centro do verso oficial.
+
+## Guia e livro
+
+- src/app/conheca-o-jogo/page.tsx apresenta o jogo base.
+- src/app/expansao/page.tsx e terms.json detalham o adendo Cariri é Ceará!
+- src/app/roadmap.tsx registra o lançamento.
+- public/cariri/manual.pdf é o livro de regras A5 disponível no site.

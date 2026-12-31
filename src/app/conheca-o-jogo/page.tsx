@@ -1,142 +1,68 @@
 'use client';
-import Header from '@/components/header';
-import Footer from '@/components/footer';
-import { Card, CardContent } from '@/components/ui/card';
-import { 
-  Target, 
-  RotateCcw, 
-  Layers, 
-  ScrollText, 
-  Crown, 
-  User, 
-  MapPin, 
-  Sword, 
-  AlertTriangle,
-  History
-} from 'lucide-react';
-import Link from 'next/link';
+import {useState,useRef} from 'react';
+import {ArrowDown, ArrowRight, ArrowLeft, X} from 'lucide-react';
+import {GuideIndex,Glossary} from '../guide-tools';
+import {Mast,Foot} from '../common';
+import '../home.css';
+import './guide.css';
 
-const sections = [
-  { id: 'objetivo', title: 'O Objetivo do Jogo', icon: Target },
-  { id: 'turno', title: 'O Turno do Jogador', icon: RotateCcw },
-  { id: 'tipos', title: 'Tipos de Cartas', icon: Layers },
+const steps=[
+ ['Revelação','Jogar cartas da mão é grátis. Jogue quantas quiser, em qualquer ordem. Resolva os efeitos e some a Fé e a Cultura geradas.','Se jogar três Igrejas e duas Feiras de Artesanato, você terá 3 de Fé e 2 de Cultura.'],
+ ['Ação','Use Fé e Cultura somente para adquirir cartas da Romaria. Faça quantas aquisições puder pagar e reivindique Profecias em qualquer ordem.','O Soldadinho do Araripe custa 1 de Fé e 1 de Cultura. Com a reserva do exemplo, sobram 2 de Fé e 1 de Cultura. Coloque a carta no seu descarte e reponha a vaga imediatamente.'],
+ ['Limpeza','Mova para o descarte todas as cartas que jogou e as que ficaram na mão. Observe as exceções indicadas nas cartas.','As três Igrejas e as duas Feiras vão para o descarte, onde já está o Soldadinho.'],
+ ['Puxar','Perca os recursos que sobraram e compre cinco cartas. Se acabar o baralho pessoal, embaralhe seu descarte e continue comprando até completar a mão.','A Fé e a Cultura que sobraram não passam para o turno seguinte. O Soldadinho poderá aparecer quando você embaralhar o descarte.']
 ];
-
-const cardTypes = [
-  { title: 'Lendas Maiores', icon: Crown, color: 'text-primary' },
-  { title: 'Lendas Menores', icon: Crown, color: 'text-primary/60' },
-  { title: 'Personagens', icon: User, color: 'text-blue-500' },
-  { title: 'Patrimônios', icon: MapPin, color: 'text-accent' },
-  { title: 'Artefatos', icon: Sword, color: 'text-amber-600' },
-  { title: 'Eventos', icon: History, color: 'text-purple-500' },
-  { title: 'Agouros', icon: AlertTriangle, color: 'text-destructive' },
-  { title: 'Cordéis', icon: ScrollText, color: 'text-emerald-500' },
+const types:[string,string,number][]=[
+ ['Lenda','Padre Cícero',4],['Lenda Menor','Rachel de Queiroz',1],['Personagem','Irmãos Aniceto',16],['Patrimônio','Colina do Horto',35],['Artefato','Xilogravura',45],['Evento','Expocrato',38],['Agouro','A Seca de 15',31],['Profecia','O Boqueirão de Lavras',51]
 ];
-
-export default function ConhecaOJogo() {
-  return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
-      <Header />
-      <main className="flex-grow pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row gap-12">
-            
-            {/* Coluna Esquerda: Navegação Sticky */}
-            <aside className="lg:w-1/4">
-              <nav className="sticky top-32 space-y-2">
-                <h3 className="font-headline text-2xl mb-6 text-primary">Regras do Cariri</h3>
-                {sections.map((section) => (
-                  <Link
-                    key={section.id}
-                    href={`#${section.id}`}
-                    className="flex items-center gap-3 p-3 rounded-lg hover:bg-primary/10 transition-colors group border border-transparent hover:border-primary/20"
-                  >
-                    <section.icon className="w-5 h-5 text-primary" />
-                    <span className="font-sans text-sm font-medium uppercase tracking-wider group-hover:text-primary">
-                      {section.title}
-                    </span>
-                  </Link>
-                ))}
-              </nav>
-            </aside>
-
-            {/* Coluna Direita: Conteúdo Principal */}
-            <div className="lg:w-3/4 space-y-24">
-              
-              {/* Seção 1: Objetivo */}
-              <section id="objetivo" className="scroll-mt-32" data-aos="fade-up">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="p-3 bg-primary/10 rounded-full">
-                    <Target className="w-8 h-8 text-primary" />
-                  </div>
-                  <h2 className="font-headline text-4xl md:text-5xl">O Objetivo do Jogo</h2>
-                </div>
-                <Card className="bg-card border-primary/20 overflow-hidden">
-                  <CardContent className="pt-8 space-y-6 font-body text-lg leading-relaxed text-foreground/80">
-                    <p>
-                      No Cariri Cards, você assume o papel de um Guardião da Cultura. Sua jornada começa com um baralho simples, representando o início de sua caminhada pelo sertão.
-                    </p>
-                    <div className="bg-primary/5 p-6 rounded-lg border-l-4 border-primary italic">
-                      "Os jogadores usam seus recursos iniciais para adquirir cartas cada vez mais fortes da <strong>Romaria</strong> (o mercado central), construindo um motor de economia e combos para dominar a mesa ou cumprir <strong>Profecias</strong> ancestrais."
-                    </div>
-                    <p>
-                      Vence aquele que melhor souber equilibrar a <strong>Fé</strong> e a <strong>Cultura</strong> para trazer as grandes lendas para o seu lado e superar os desafios impostos pelo destino.
-                    </p>
-                  </CardContent>
-                </Card>
-              </section>
-
-              {/* Seção 2: O Turno */}
-              <section id="turno" className="scroll-mt-32" data-aos="fade-up">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="p-3 bg-primary/10 rounded-full">
-                    <RotateCcw className="w-8 h-8 text-primary" />
-                  </div>
-                  <h2 className="font-headline text-4xl md:text-5xl">O Turno do Jogador</h2>
-                </div>
-                <div className="grid gap-6">
-                  {[
-                    { step: '01', title: 'Preparação', desc: 'O jogador compra 5 cartas do seu baralho pessoal para formar sua mão do turno.' },
-                    { step: '02', title: 'Manifestação', desc: 'Jogar cartas da mão não tem custo de recurso. Baixe cartas para gerar Fé e Cultura instantaneamente.' },
-                    { step: '03', title: 'A Romaria', desc: 'Use seus recursos acumulados para comprar novas cartas do mercado central. Elas vão direto para o seu Descarte.' },
-                    { step: '04', title: 'Renovação', desc: 'No fim do turno, todas as cartas jogadas e as restantes na mão vão para o descarte. O ciclo recomeça.' },
-                  ].map((item, i) => (
-                    <div key={i} className="flex gap-6 items-start group">
-                      <div className="font-hero-title text-3xl text-primary/40 group-hover:text-primary transition-colors pt-1">
-                        {item.step}
-                      </div>
-                      <div className="flex-grow bg-card p-6 rounded-xl border border-border/50 group-hover:border-primary/30 transition-all shadow-sm">
-                        <h4 className="font-headline text-xl mb-2">{item.title}</h4>
-                        <p className="font-body text-foreground/70">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              {/* Seção 3: Tipos de Cartas */}
-              <section id="tipos" className="scroll-mt-32" data-aos="fade-up">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="p-3 bg-primary/10 rounded-full">
-                    <Layers className="w-8 h-8 text-primary" />
-                  </div>
-                  <h2 className="font-headline text-4xl md:text-5xl">Tipos de Cartas</h2>
-                </div>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {cardTypes.map((type, i) => (
-                    <Card key={i} className="bg-card hover:bg-primary/5 transition-all border-border/50 text-center flex flex-col items-center justify-center p-6 gap-3">
-                      <type.icon className={`w-8 h-8 ${type.color}`} />
-                      <span className="font-sans text-xs uppercase font-bold tracking-tighter">{type.title}</span>
-                    </Card>
-                  ))}
-                </div>
-              </section>
-
-            </div>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </div>
-  );
+const terms=[
+ ['Avexado','Depois de jogar a carta e resolver seu efeito, bana-a no fim do turno. Ela fica fora do descarte.'],
+ ['Promessa','Você escolhe se paga o custo adicional indicado na carta. Se pagar, resolva também o efeito extra.'],
+ ['Marca do Acervo','Reivindique a Marca quando uma carta permitir. Ela permanece com você até outra pessoa reivindicá-la.'], ['Acervo','Confira os tipos de carta no seu descarte. Com três ou mais tipos diferentes, ative o efeito de Acervo.'],
+ ['Romaria','É a fileira central de cartas disponíveis para aquisição. Como palavra-chave, ativa um efeito quando você adquire as cartas indicadas no mesmo turno.'],
+ ['Agouro','Jogue o Agouro na área de um oponente. Ele sofre o efeito temporário e, no fim do turno dele, coloca o Agouro no próprio descarte.']
+];
+const notes=[
+ ['Prestígio','A estrela vale 1 ponto no fim da partida. Esse valor não faz parte do custo.'],
+ ['Custo','Para adquirir o Soldadinho, pague 1 de Fé (azul) e 1 de Cultura (verde).'],
+ ['Tipo','É um Personagem da categoria Natureza. Outros efeitos podem citar essas características.'],
+ ['Efeito','Ao jogar, ganhe 1 de Fé e 1 de Cultura. Se controlar um Patrimônio de Natureza, compre também uma carta.']
+];
+const image=(id:number)=>'/cariri/base'+id+'.webp';
+export default function Rules(){
+ const [phase,step]=useState(0),[note,explain]=useState(1),[example,choose]=useState(0);
+ const modal=useRef<HTMLDialogElement>(null);
+ return <div className="cc guide"><Mast/>
+ <main>
+ <section id="objetivo" className="wrap learn">
+ <div><div className="eyebrow">✦ Jogo base</div><h1>Como<br/><em>jogar</em></h1>
+ <p>Comece com dez cartas. Use Fé e Cultura para adquirir novas cartas na Romaria, cumpra Profecias e termine a partida com mais <strong>Prestígio</strong> que seus adversários.</p>
+ <div className="entrylinks"><a className="action" href="#preparo">Preparar a mesa <ArrowDown size={18}/></a><a className="manual" download="Cariri Cards - Livro de Regras.pdf" href="/cariri/manual.pdf">Baixar manual (PDF)</a></div></div>
+ <div className="pair"><img src={image(52)} alt="Feira de Artesanato, mais uma Cultura"/><img src={image(55)} alt="Igreja, mais uma Fé"/></div>
+ </section>
+ <GuideIndex edition="base"/>
+ <section id="preparo" className="wrap chapter"><div className="eyebrow">01 / Preparação</div><h2>Monte a Romaria</h2>
+ <div className="tableau">{[4,16,35,29,45,1].map((id,i)=><img key={id} src={image(id)} alt={['Padre Cícero','Irmãos Aniceto','Colina do Horto','Soldadinho do Araripe','Xilogravura','Rachel de Queiroz'][i]}/>)}</div>
+ <div className="instructions">{[['6 cartas na Romaria','Embaralhe o Baralho Principal. Abra as seis primeiras cartas em uma fileira e deixe o restante ao lado, virado para baixo.'],['3 Profecias abertas','Embaralhe as cinco Profecias e revele três. Deixe esses objetivos públicos à vista de todos.'],['5 cartas na mão','Há quatro baralhos iniciais iguais. Cada pessoa embaralha cinco Igrejas e cinco Feiras de Artesanato e compra cinco cartas.']].map(([a,b])=><div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div></section>
+ <section id="turno" className="rust"><div className="wrap chapter"><div className="eyebrow">02 / Na sua vez</div><h2>Um turno na prática</h2>
+ <div className="steps">{steps.map(([name],i)=><button aria-pressed={i===phase} key={name} onClick={()=>step(i)}>0{i+1} · {name}</button>)}</div>
+ <div className="lesson" key={phase} aria-live="polite"><div><p>{steps[phase][1]}</p>{phase===1&&<p>Se cumprir uma Profecia pública, anuncie, pegue a carta e coloque-a na sua área de pontuação.</p>}</div><p><strong>Na mesa</strong>{steps[phase][2]}</p></div>
+ <div className="controls"><button aria-label="Fase anterior" onClick={()=>step((phase+3)%4)}><ArrowLeft/></button>{phase+1} / 4<button aria-label="Próxima fase" onClick={()=>step((phase+1)%4)}><ArrowRight/></button></div>
+ </div></section>
+ <section className="wrap chapter anatomy" id="carta"><div><div className="eyebrow">03 / Anatomia</div><h2>Leia a carta</h2><p>Explore o Soldadinho do Araripe. Escolha uma parte da carta para ver como ela funciona.</p>
+ <div className="parts">{notes.map(([name],i)=><button key={name} aria-pressed={i===note} onClick={()=>explain(i)}>{name}</button>)}</div><p key={note} className="answer" aria-live="polite">{notes[note][1]}</p></div>
+ <div className="sold"><img src={image(29)} alt="Soldadinho do Araripe"/><span aria-hidden className={'spot n'+note}/></div></section>
+ <section id="tipos" className="ink"><div className="wrap chapter"><div className="eyebrow">04 / Exemplos do jogo base</div><h2>Tipos de cartas</h2>
+ <div className="samples">{types.map(([type,name,id],i)=><button key={id} onClick={()=>{choose(i);modal.current?.showModal()}}><span><img src={image(id)} alt={name} loading="lazy"/></span>{type}</button>)}</div>
+ </div></section>
+ <section id="termos" className="wrap chapter"><div className="eyebrow">05 / Consulta rápida</div><h2>Palavras-chave</h2>
+ <Glossary entries={terms}/></section>
+ <section id="vitoria" className="rust"><div className="wrap chapter"><div className="eyebrow">06 / Fim da partida</div><h2>Quem vence?</h2>
+ <div className="instructions"><div><h3>Quando parar</h3><p>A partida termina imediatamente quando alguém reivindica a terceira Profecia ou quando o Baralho Principal se esgota.</p></div>
+ <div><h3>Some o Prestígio</h3><p>Conte os pontos das cartas do seu baralho, da sua mão e do descarte. Acrescente os pontos das Profecias que você reivindicou.</p></div>
+ <div><h3>Confira o resultado</h3><p>Vence quem somar mais Prestígio. Em caso de empate, vence quem tiver mais Lendas.</p></div></div>
+ <a className="action" href="/expansao">Regras da expansão <ArrowRight/></a></div></section>
+ </main><Foot/>
+ <dialog aria-label={types[example][1]} ref={modal} onClick={e=>{if(e.target===e.currentTarget) modal.current?.close()}}><button className="close" aria-label="Fechar" onClick={()=>modal.current?.close()}><X/></button><img className={example===7?'wide':''} src={image(types[example][2])} alt={types[example][1]}/></dialog>
+ </div>
 }
